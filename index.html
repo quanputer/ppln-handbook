@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPLN Technology & Device Selection Handbook</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="index.html" lang="en" aria-current="page">EN</a><a href="zh.html" lang="zh-CN">中文</a></div><b>Contents</b>
+<ol>
+<li><a href="#s1">What is PPLN</a></li>
+<li><a href="#s2">Quasi-phase matching</a></li>
+<li><a href="#s3">Materials and damage</a></li>
+<li><a href="#s4">Device formats</a>
+ <ol><li><a href="#s4a">Bulk crystals</a></li><li><a href="#s4b">Diffused waveguides (APE/RPE)</a></li><li><a href="#s4c">Ridge waveguides</a></li><li><a href="#s4d">Thin-film LN waveguides</a></li><li><a href="#s4e">Fiber-coupled modules</a></li></ol></li>
+<li><a href="#s5">Processes and wavelengths</a></li>
+<li><a href="#s6">Applications</a></li>
+<li><a href="#s7">Selection guide</a></li>
+<li><a href="#s8">Vendors and products</a></li>
+<li><a href="#s9">Operation and care</a></li>
+<li><a href="#s10">References</a></li>
+</ol>
+</nav>
+<main>
+<header class="hero">
+<div class="kicker">PERIODICALLY POLED LITHIUM NIOBATE</div>
+<h1>PPLN Technology, Applications and Device Selection</h1>
+<p class="lead">From quasi-phase matching to bulk crystals, RPE waveguides, ridge waveguides and thin-film lithium niobate: an engineering selection reference for cold atoms, trapped ions, quantum light sources and mid-IR spectroscopy.</p>
+</header>
+
+<section id="s1"><h2><span>01</span>What is PPLN</h2>
+<p>Periodically poled lithium niobate (PPLN) is a nonlinear optical material made by reversing the ferroelectric domains of a LiNbO₃ crystal with a fixed period. A strong field of about 20 kV/mm is applied to flip the positions of the lithium and niobium ions, producing periodically alternating dipole orientations (<a href="https://www.hcphotonics.com/ppln-chips">HC Photonics</a>).</p>
+<p>The poling period sets which wavelength combination converts efficiently, so PPLN's core value is engineered phase matching: one material covers SHG, SFG, DFG, OPO and SPDC just by changing the period. Commercial MgO:PPLN operates over roughly 460–5100 nm, with poling periods from 3.55 μm to beyond 33 μm (<a href="http://www.skphotonics.com/catalog/O&C-COVESION-2025.pdf">Covesion 2025 catalog</a>).</p>
+<div class="grid">
+<div class="card"><h4>High nonlinearity</h4><p>Uses the largest d₃₃ coefficient (about 25–27 pm/V), with d_eff≈2d₃₃/π, far above birefringent phase matching in BBO or LBO.</p></div>
+<div class="card"><h4>No walk-off</h4><p>All three waves are e-polarized and co-propagate, allowing long crystals and tight focusing for CW and low-power single-pass conversion.</p></div>
+<div class="card"><h4>Waveguide-ready</h4><p>Can be made into diffused, ridge and thin-film nanowaveguides, raising normalized efficiency by one to three orders of magnitude.</p></div>
+<div class="card"><h4>Limits</h4><p>Absorption edge near 350 nm rules out UV and deep UV; photorefraction and GRIIRA are risks at high visible power.</p></div>
+</div>
+</section>
+
+<section id="s2"><h2><span>02</span>Quasi-phase matching</h2>
+<p>In second-order processes the fundamental and harmonic see different refractive indices, so their phase difference accumulates. Energy grows within one coherence length L_c and then flows back. Quasi-phase matching (QPM) flips the sign of χ⁽²⁾ every coherence length so energy keeps flowing into the harmonic.</p>
+<figure>
+<svg viewBox="0 0 700 170" role="img" aria-label="Periodically poled domain structure">
+<g font-family="Noto Sans SC" font-size="13">
+<rect x="20" y="30" width="660" height="60" fill="#efeae0" stroke="#1d232b"/>
+</g>
+<g fill="#c2410c" opacity=".85">
+<rect x="20" y="30" width="55" height="60"/><rect x="130" y="30" width="55" height="60"/><rect x="240" y="30" width="55" height="60"/><rect x="350" y="30" width="55" height="60"/><rect x="460" y="30" width="55" height="60"/><rect x="570" y="30" width="55" height="60"/>
+</g>
+<g stroke="#fffdf8" stroke-width="2" marker-end="url(#a)">
+<line x1="47" y1="80" x2="47" y2="42"/><line x1="157" y1="80" x2="157" y2="42"/><line x1="267" y1="80" x2="267" y2="42"/><line x1="377" y1="80" x2="377" y2="42"/><line x1="487" y1="80" x2="487" y2="42"/><line x1="597" y1="80" x2="597" y2="42"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#fffdf8"/></marker></defs>
+<line x1="20" y1="110" x2="130" y2="110" stroke="#1d232b"/><line x1="20" y1="104" x2="20" y2="116" stroke="#1d232b"/><line x1="130" y1="104" x2="130" y2="116" stroke="#1d232b"/>
+<text x="60" y="132" font-family="JetBrains Mono" font-size="13" fill="#1d232b">Λ = 2Lc</text>
+<text x="20" y="20" font-size="13" fill="#5b6470">Alternating +z / −z domains (propagation along x)</text>
+<text x="420" y="132" font-size="13" fill="#5b6470">ω → 2ω, all waves e-polarized (Type-0)</text>
+</svg>
+<figcaption>Figure 1. First-order QPM: each period Λ holds one up and one down domain, each one coherence length long.</figcaption>
+</figure>
+
+<h3>Period calculation</h3>
+<div class="eq">SHG: Λ = λ_ω / [2 (n_2ω − n_ω)]<br>SFG/DFG: 1/Λ = n₃/λ₃ − n₂/λ₂ − n₁/λ₁   (λ₃ is the shortest wavelength)</div>
+<p>Typical periods: about 5.27 μm for 976→488 nm and 6.92 μm for 1064→532 nm (<a href="https://alquze.co.jp/hc-photonics-corp/pplnchips_bulkchips/">HCP standard bulk list</a>); about 19–20 μm for 1560→780 nm; about 29.5–31.7 μm for a 1064 nm-pumped OPO with 1.48–2.13 μm signal (<a href="http://www.neotron.co.jp/covesion/1.2.html">Covesion MOPO series</a>). Shorter periods are harder to pole, which is why blue and near-UV devices cost more and come in fewer standard options.</p>
+<h3>Efficiency scaling</h3>
+<div class="eq">Bulk (Boyd–Kleinman optimal focusing): P_2ω ≈ η_bulk · L · P_ω²<br>Waveguide (undepleted pump): P_2ω ≈ η_norm · L² · P_ω²   [η_norm in %/W·cm²]</div>
+<p>Bulk efficiency grows linearly with length and waveguide efficiency with length squared, which is why waveguides win at mW to 100 mW pump levels. The cost is acceptance bandwidth, which scales inversely with length: cm-long bulk or conventional waveguides at telecom wavelengths tolerate only about 1 nm and 1 °C (<a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Advances in Physics: X review</a>).</p>
+<div class="note">Temperature is the main tuning knob: changing it shifts the index difference and moves the phase-matched wavelength. HCP standard waveguides show slopes of about 8–13 °C/nm for visible output (<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP waveguide specs</a>).</div>
+</section>
+
+<section id="s3"><h2><span>03</span>Materials and damage mechanisms</h2>
+<div class="tbl"><table>
+<tr><th>Material</th><th>Characteristics</th><th>Best for</th></tr>
+<tr><td>Congruent PPLN (CLN)</td><td>Highest nonlinearity, low cost; low photorefractive threshold, needs high temperature (&gt;150 °C) for visible light</td><td>IR OPOs, low-power experiments</td></tr>
+<tr><td>MgO:PPLN (5 mol%)</td><td>Mainstream commercial material; MgO raises the photorefractive damage threshold by at least three orders of magnitude and suppresses GRIIRA (<a href="https://arxiv.org/pdf/1403.6066">arXiv:1403.6066</a>)</td><td>Visible SHG/SFG, mid-IR DFG/OPO</td></tr>
+<tr><td>MgO:PPLT / PPSLT (8 mol%)</td><td>Slightly lower nonlinearity, but shorter absorption edge and better resistance to photorefraction and thermal lensing</td><td>High-power green, near UV</td></tr>
+<tr><td>PPKTP</td><td>Room-temperature operation, wider temperature bandwidth; lower nonlinearity than LN, higher price</td><td>Entangled sources, squeezed light, blue-violet</td></tr>
+</table></div>
+<h3>Degradation mechanisms to watch</h3>
+<ul>
+<li>Photorefraction: visible light excites carriers that migrate and change the local index, distorting the beam and drifting phase matching. Counter it with MgO doping or higher temperature; near the damage threshold, 150–200 °C operation is recommended (<a href="https://www.sintec.sg/static/upload/file/CrystalPPLN.pdf">STFE converter manual</a>).</li>
+<li>GRIIRA (green-induced infrared absorption): green light raises IR absorption, causing local heating, shifting the phase-matching temperature and eventually damage. MgO helps by replacing Nb antisite defects with Mg ions (<a href="https://covesion.com/knowledge-hub/technical-guide-material-properties-of-lithium-niobate/">Covesion material guide</a>).</li>
+<li>Thermal lensing and dephasing: at watt-level output, uneven absorption heating makes the optimal temperature drift with power, requiring power-dependent temperature compensation.</li>
+<li>Facet damage: waveguide facets see the highest intensity; contamination or coating defects are a common starting point for high-power failure.</li>
+</ul>
+</section>
+
+<section id="s4"><h2><span>04</span>Device formats</h2>
+<div class="tbl"><table>
+<tr><th>Format</th><th>Confinement</th><th>Typical efficiency</th><th>Power handling</th><th>Polarization</th><th>Main use</th></tr>
+<tr><td>Bulk crystal</td><td>None, set by focusing</td><td>~%/W (CW)</td><td>Highest (W to tens of W)</td><td>e (Type-0)</td><td>High-power SHG, OPO, intracavity</td></tr>
+<tr><td>APE/RPE diffused WG</td><td>Weak, Δn≈0.02</td><td>~50–250 %/W·cm²</td><td>~200 mW input class</td><td>TM/e only</td><td>Quantum frequency conversion, upconversion, SPDC</td></tr>
+<tr><td>Bonded/diced ridge WG</td><td>Medium-strong, air cladding</td><td>~100 %/W (modules)</td><td>&gt;1 W, ~8.5 W at 780 nm reported</td><td>Bulk-like</td><td>Watt-class 780/589/532 nm sources</td></tr>
+<tr><td>Thin-film LN (TFLN)</td><td>Very strong, sub-μm mode</td><td>2600–9600 %/W·cm²</td><td>~100 mW (on chip)</td><td>TE/TM by design</td><td>Integrated sources, combs, on-chip quantum optics</td></tr>
+</table></div>
+
+<h3 id="s4a">4.1 Bulk crystals</h3>
+<p>Bulk PPLN is usually 0.5 or 1 mm thick and 1–40 mm or more long, with domains poled through the full thickness for maximum aperture (<a href="http://www.neotron.co.jp/covesion/PPLN_Catal.v3.1.pdf">Covesion catalog</a>). Grating types:</p>
+<ul>
+<li>Single period: fixed wavelength, simplest.</li>
+<li>Multi-grating: several periods side by side; translate laterally to change wavelength, suited to widely tunable OPOs.</li>
+<li>Fan-out: period varies continuously across the width for continuous tuning without large temperature changes.</li>
+<li>Chirped: period varies along propagation for broadband or ultrashort-pulse conversion.</li>
+<li>Cascaded: two periods in series in one crystal, such as SHG followed by SFG for third-harmonic generation.</li>
+</ul>
+<p>Length depends on the source: about 1 mm for short pulses, 10–20 mm for long pulses, and longer for CW (<a href="http://www.hanamuraoptics.com/lasercrystal/Covesion/covesion_ppln.htm">Covesion product notes</a>).</p>
+
+<h3 id="s4b">4.2 Diffused waveguides (APE / RPE)</h3>
+<p>Proton exchange (PE) replaces surface Li⁺ with H⁺ to raise the extraordinary index; annealed proton exchange (APE) restores part of the nonlinearity; reverse proton exchange (RPE) swaps surface protons back for lithium, burying the guide below the surface with a near-symmetric mode.</p>
+<ul>
+<li>Pros: low loss and large mode matching single-mode fiber well, ideal for loss-sensitive quantum applications.</li>
+<li>Cons: guides only e-polarized light; the exchanged region is photorefraction-sensitive with lower power tolerance. HCP data list about 200 mW for PE waveguides versus more than 1000 mW for ridge waveguides (<a href="https://www.symphotony.com/manufacturers/hc-photonics/spectrum-chips-wg/">HCP waveguide specs (Symphotony)</a>).</li>
+<li>HCP standard PE waveguides: η_norm about 50 %/W·cm² for 1400–1600 nm pump and about 160 %/W·cm² for 900–1000 nm, with 0.7–1.0 dB/cm loss (<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP specs</a>).</li>
+</ul>
+
+<h3 id="s4c">4.3 Ridge waveguides</h3>
+<p>A common approach bonds MgO:PPLN onto an LN or LT substrate, thins it to a few microns, then dices or etches the ridge. The core keeps the bulk lattice, combining strong confinement with MgO's damage resistance.</p>
+<ul>
+<li>Covesion's 1560 nm SHG ridge waveguide has an aperture of about 12 μm × 12 μm and a 10.0 μm × 8.8 μm pump mode (<a href="https://covesion.com/faqs/">Covesion FAQ</a>).</li>
+<li>HCP ridge waveguides have reported about 8.5 W at 780 nm (<a href="https://www.rp-photonics.com/bg/profiles/hc_photonics.html">RP Photonics vendor profile</a>).</li>
+<li>NTT PPLN-on-LT ridge waveguides can carry two poling sections on one chip for cascaded conversion (<a href="https://arxiv.org/html/2502.14557">arXiv:2502.14557</a>).</li>
+</ul>
+
+<h3 id="s4d">4.4 Thin-film lithium niobate (TFLN) nanowaveguides</h3>
+<p>Sub-micron ridges are etched into lithium niobate on insulator (LNOI). In 2018 Wang et al. demonstrated 2600 %/W·cm² SHG at 1.5 μm in a 4 mm device, with 53% conversion at 220 mW on-chip pump, over 20 times higher than diffused waveguides (<a href="https://arxiv.org/html/1810.09235">arXiv:1810.09235</a>). Later reports include 4600 %/W·cm² with actively monitored poling and 9600 %/W·cm² in a double-layer polarity-reversed structure (<a href="https://lithium-niobate.com/light/second-order/">lithium-niobate.com summary</a>).</p>
+<p>TFLN also enables dispersion engineering: ridge width and etch depth tune group-velocity mismatch for broadband, ultrashort-pulse conversion. Current bottlenecks are fiber mode mismatch, period uniformity and yield for long devices.</p>
+
+<h3 id="s4e">4.5 Fiber-coupled modules</h3>
+<p>Modules package the waveguide chip with a TEC and thermistor, with PM fiber input and fiber or free-space output. For example, NTT's WH-0780 takes 1560 nm input and delivers &gt;100 %/W free-space or &gt;50 %/W fiber output below 100 mW pump; the 34 mm waveguide has a 0.36 nm phase-matching bandwidth and the module measures 54 × 30 × 11.2 mm (<a href="https://www.ntt-innovative-devices.com/en/sensing_application/ppln_wavelength_conversion.html">NTT Innovative Devices</a>). HCP's PPLN Mixers cover SHG, SFG, DFG, SPDC and quantum frequency conversion (<a href="https://www.hcphotonics.com/ppln-mixers">HCP PPLN Mixers</a>).</p>
+</section>
+
+<section id="s5"><h2><span>05</span>Nonlinear processes and wavelength coverage</h2>
+<div class="tbl"><table>
+<tr><th>Process</th><th>Relation</th><th>Examples</th></tr>
+<tr><td>SHG</td><td>ω + ω → 2ω</td><td>1560→780 nm (Rb), 1064→532 nm, 1112→556 nm (Yb)</td></tr>
+<tr><td>SFG</td><td>ω₁ + ω₂ → ω₃</td><td>1030 + 1319 → 578 nm (NTT module); 1064 + 1560 → 633 nm (HCP)</td></tr>
+<tr><td>Cascaded THG</td><td>SHG then SFG</td><td>1064→355 nm, ≥50 mW from 3.5 W pump; 1560→520 nm, about 300 mW (<a href="https://www.rp-photonics.com/bg/profiles/hc_photonics.html">HCP</a>)</td></tr>
+<tr><td>Fourth harmonic</td><td>Two SHG stages</td><td>1952→488 nm (HCP)</td></tr>
+<tr><td>DFG</td><td>ω₃ − ω₂ → ω₁</td><td>Two near-IR lasers mixed to 2–5 μm mid-IR</td></tr>
+<tr><td>OPO / OPA / OPG</td><td>ω_p → ω_s + ω_i</td><td>1064 nm pump, 1.4–2 μm signal, 2.3–4.5 μm idler</td></tr>
+<tr><td>SPDC</td><td>Single pump photon → pair</td><td>775→1550 nm entangled pairs, squeezed light</td></tr>
+<tr><td>Quantum frequency conversion</td><td>Single-photon DFG/SFG</td><td>Ion photons at 854 nm → 1310 nm telecom band</td></tr>
+</table></div>
+<p>PPLN's short-wavelength limit is set by its absorption edge and photorefraction. For deep UV such as 266 nm or 213 nm, use birefringent crystals like BBO or CLBO; beyond 5 μm, LN absorption dominates and materials such as OP-GaAs or ZGP are needed.</p>
+</section>
+
+<section id="s6"><h2><span>06</span>Applications</h2>
+<h3>6.1 Lasers for cold atoms and trapped ions</h3>
+<div class="tbl"><table>
+<tr><th>Target</th><th>Wavelength</th><th>PPLN scheme</th><th>Common format</th></tr>
+<tr><td>Rb cooling, detection</td><td>780 nm</td><td>1560 nm EDFA + SHG</td><td>Ridge WG or long bulk at W level; fiber modules at mW level</td></tr>
+<tr><td>Rb Rydberg, K</td><td>480 nm / 767 nm</td><td>960 nm SHG / 1534 nm SHG</td><td>Bulk or waveguide</td></tr>
+<tr><td>Na cooling, guide stars</td><td>589 nm</td><td>1064 + 1319 SFG or 1178 SHG</td><td>Single-pass bulk or cavity-enhanced</td></tr>
+<tr><td>Yb optical clock</td><td>578 nm</td><td>1030 + 1319 SFG</td><td>Waveguide module</td></tr>
+<tr><td>Yb cooling</td><td>556 nm</td><td>1112 nm SHG</td><td>Ridge WG, bulk</td></tr>
+<tr><td>Be⁺ cooling</td><td>313 nm</td><td>1050 + 1550 SFG to 626 nm, then BBO doubling</td><td>PPLN SFG + cavity doubling</td></tr>
+<tr><td>Sr / Ca⁺ related</td><td>461 nm, 397 nm, etc.</td><td>922 nm SHG; near UV more often PPKTP or LBO</td><td>Watch blue-light damage</td></tr>
+</table></div>
+<p>Fiber amplifiers plus single-pass PPLN avoid cavity locking, need no alignment and tolerate vibration, which suits transportable atom gravimeters and engineered quantum computers. Only at tens of watts or in the UV do systems move to external-cavity doubling with LBO or BBO.</p>
+<h3>6.2 Quantum light sources and networks</h3>
+<ul>
+<li>SPDC entangled pairs and squeezed light: RPE, ridge and TFLN waveguides are all used.</li>
+<li>Quantum frequency conversion: 854 nm photons from a trapped ion were converted to 1310 nm in a PPLN ridge waveguide via DFG while preserving high-fidelity entanglement (<a href="http://www.nature.com/articles/s41467-018-04341-2">Nature Communications 2018</a>).</li>
+<li>Single-photon upconversion detection: telecom photons shifted to the high-efficiency band of silicon detectors.</li>
+</ul>
+<h3>6.3 Frequency combs and metrology</h3>
+<p>Used for f–2f self-referencing of the carrier-envelope offset frequency and for doubling 1.5 μm combs to 780 nm for comparison with atoms or clock lasers. Chirped or short PPLN accepts broadband pulses.</p>
+<h3>6.4 Mid-IR spectroscopy and sensing</h3>
+<p>DFG and OPOs produce tunable 2–5 μm light covering fundamental absorption bands of CH₄, CO, CO₂ and other molecules for trace-gas detection and molecular spectroscopy.</p>
+<h3>6.5 Display, bio-imaging and industry</h3>
+<p>RGB laser sources, tunable sources for two-photon and CARS microscopy, and green and UV conversion of 1064 nm fiber lasers.</p>
+</section>
+
+<section id="s7"><h2><span>07</span>Selection guide</h2>
+<h3>7.1 Decision flow</h3>
+<ol class="steps">
+<li>Define the process and wavelengths: SHG, SFG, DFG, OPO or SPDC, and whether the target falls inside PPLN's transparency window (about 0.4–5 μm). Below about 400 nm, consider PPKTP, PPLT or BBO/LBO first.</li>
+<li>Choose the format by pump power:
+ <ul><li>&lt;100 mW CW: waveguides first (RPE or ridge modules).</li>
+ <li>0.1–3 W: ridge waveguide or long single-pass bulk.</li>
+ <li>&gt;3 W or high peak power: bulk, with cavity enhancement if needed.</li></ul></li>
+<li>Choose the waveguide type by system constraint: RPE for lowest insertion loss and best fiber matching; ridge for power and long-term stability; TFLN for chip integration and broadband dispersion engineering.</li>
+<li>Check bandwidth: laser linewidth, scan range and pulse bandwidth must fit the acceptance bandwidth. Longer devices are more efficient but narrower and need tighter temperature control.</li>
+<li>Choose packaging: bare chip (lab free space), crystal in oven (bring your own controller) or fiber-coupled module (field deployment).</li>
+<li>Confirm material and operating temperature: prefer MgO doping for visible output and decide whether high-temperature operation is needed to avoid photorefraction.</li>
+</ol>
+<h3>7.2 RFQ parameter checklist</h3>
+<div class="tbl"><table>
+<tr><th>Parameter</th><th>What to specify or confirm</th></tr>
+<tr><td>Wavelengths</td><td>All inputs, target output, tuning range</td></tr>
+<tr><td>Pump</td><td>CW/pulsed, average and peak power, linewidth, polarization</td></tr>
+<tr><td>Efficiency</td><td>Normalized efficiency (%/W or %/W·cm²) and the power at which it was measured</td></tr>
+<tr><td>Phase matching</td><td>Poling period, operating temperature, temperature and wavelength acceptance</td></tr>
+<tr><td>Waveguide</td><td>Mode field diameter, NA, propagation loss, coupling efficiency</td></tr>
+<tr><td>Geometry</td><td>Length, aperture, number of channels, facet angle and coatings</td></tr>
+<tr><td>Packaging</td><td>Fiber type and connector (PM, FC/APC), window filter, TEC current, thermistor B value</td></tr>
+<tr><td>Reliability</td><td>Max input/output power, long-term power drift, photorefraction test data</td></tr>
+</table></div>
+<h3>7.3 Quick estimate</h3>
+<div class="eq">HCP WG-E (1550 nm SHG): η_norm ≈ 50 %/W·cm², L = 4 cm<br>η = 0.5 × 4² = 8 W⁻¹<br>With 50 mW coupled pump: P_SH ≈ 8 × 0.05² = 20 mW (undepleted; real value lower)</div>
+<p>Once the estimated conversion exceeds about 20%, the undepleted approximation overestimates; use P_2ω = P_ω·tanh²(√(η·P_ω)) instead. Vendor %/W figures are usually measured at low power and exclude fiber coupling loss; for example, NTT's fiber-output efficiency is about half of its free-space value.</p>
+<div class="note">Engineering rule of thumb: for watt-class visible output, look first at the vendor's maximum output and long-term stability data, not low-power normalized efficiency. A high-efficiency but photorefraction-prone device often underperforms a less efficient ridge waveguide over long runs.</div>
+</section>
+
+<section id="s8"><h2><span>08</span>Vendors and products</h2>
+<div class="tbl"><table>
+<tr><th>Vendor</th><th>Region</th><th>Main products</th><th>Notes</th></tr>
+<tr><td><a href="https://covesion.com/faqs/">Covesion</a></td><td>UK</td><td>MgO:PPLN bulk, ridge waveguides, ovens, fiber modules</td><td>Complete standard catalog, widely used in academia, periods 3.55–33 μm+</td></tr>
+<tr><td><a href="https://www.hcphotonics.com/">HC Photonics</a></td><td>Taiwan</td><td>PPLN/PPLT bulk, PE and ridge waveguides, PPLN Mixers, OPOs</td><td>Broadest format range including cascaded, fan-out and 2D gratings; watt-class ridge output</td></tr>
+<tr><td><a href="https://www.ntt-innovative-devices.com/en/sensing_application/ppln_wavelength_conversion.html">NTT Innovative Devices</a></td><td>Japan</td><td>Direct-bonded ridge waveguide modules (780, 578 nm, etc.)</td><td>Engineered packaging, common in quantum and metrology</td></tr>
+<tr><td>AdvR</td><td>USA</td><td>PPKTP / PPLN waveguides, fiber-coupled devices</td><td>Quantum sources, single-photon devices, mostly PPKTP waveguides</td></tr>
+<tr><td>Raicol</td><td>Israel</td><td>PPKTP crystals</td><td>A mainstream choice for squeezed and entangled light</td></tr>
+<tr><td>HyperLight, Q.ANT and other TFLN platforms</td><td>USA, Europe</td><td>Thin-film LN photonic chips and foundry</td><td>Integrated nonlinear and electro-optic devices</td></tr>
+<tr><td>Chinese crystal and device makers</td><td>Mainland China</td><td>MgO:PPLN bulk and waveguides, conversion modules integrated into fiber lasers</td><td>System makers such as Precilasers integrate single-pass PPLN after fiber amplifiers, covering 355–4000 nm products</td></tr>
+</table></div>
+<p>Note: entries for AdvR, Raicol, TFLN platforms and Chinese makers are compiled from general industry information; check each vendor's latest datasheet for models and specifications.</p>
+</section>
+
+<section id="s9"><h2><span>09</span>Operation and care</h2>
+<ul>
+<li>Temperature control: ±0.01–0.1 °C for long devices; coarse-scan to find the phase-matching peak, then fine-tune on output power.</li>
+<li>Ramping: avoid fast heating or cooling, which builds pyroelectric charge and can cause facet discharge; a few °C/min at most is common practice.</li>
+<li>Polarization: Type-0 processes need e-polarized (z-axis) input; use PM fiber aligned to the slow axis.</li>
+<li>Alignment and focusing: for bulk, follow the Boyd–Kleinman condition (L/b≈2.84); for waveguides, mode-match with lenses or fiber arrays.</li>
+<li>Power ramp-up: increase power in steps on first use and watch whether the output mode or optimal temperature drifts, a sign of photorefraction or thermal effects.</li>
+<li>Cleaning: keep facets dust-free with nitrogen purging; facet contamination is the most common high-power failure.</li>
+<li>Filtering: remove residual pump at the output; SPDC and QFC also need suppression of Raman and spontaneous-emission noise.</li>
+</ul>
+</section>
+
+<section id="s10"><h2><span>10</span>References</h2>
+<ol>
+<li><a href="https://covesion.com/knowledge-hub/technical-guide-material-properties-of-lithium-niobate/">Covesion: Material properties of Lithium Niobate</a></li>
+<li><a href="https://covesion.com/faqs/">Covesion: FAQ (waveguide aperture and mode field)</a></li>
+<li><a href="http://www.skphotonics.com/catalog/O&C-COVESION-2025.pdf">Covesion 2025 product catalog</a></li>
+<li><a href="https://www.hcphotonics.com/ppln-chips">HC Photonics: PPLN Chips</a></li>
+<li><a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP standard waveguide specifications (Optron Science)</a></li>
+<li><a href="https://www.rp-photonics.com/bg/profiles/hc_photonics.html">RP Photonics: HC Photonics profile</a></li>
+<li><a href="https://www.ntt-innovative-devices.com/en/sensing_application/ppln_wavelength_conversion.html">NTT Innovative Devices: PPLN Wavelength Conversion Module</a></li>
+<li><a href="https://arxiv.org/html/1810.09235">Wang et al., Ultrahigh-efficiency SHG in nanophotonic PPLN waveguides</a></li>
+<li><a href="https://lithium-niobate.com/light/second-order/">lithium-niobate.com: second-order device benchmarks</a></li>
+<li><a href="http://www.nature.com/articles/s41467-018-04341-2">Bock et al., Nature Communications 2018: ion–telecom photon entanglement</a></li>
+<li><a href="https://arxiv.org/html/2502.14557">Cascaded 637 nm to C-band conversion (NTT PPLN-on-LT ridge waveguide)</a></li>
+<li><a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Nonlinear wave mixing in lithium niobate thin film</a></li>
+</ol>
+</section>
+<footer>Compiled from vendor public materials and peer-reviewed literature. Values are for selection reference only; confirm with the latest datasheets before purchase.</footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="Contact me" title="Contact me">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 6.2L20.5 6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="Close">×</button>
+<h2 id="contact-title">Contact me</h2>
+<p class="contact-intro">Tell me what you need. Submitting opens your email app with the details filled in — nothing is sent from this page.</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>Your name<input name="name" type="text" required autocomplete="name"></label>
+<label>Reply-to email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Topic<select name="topic"><option>Device selection</option><option>Custom device / quotation</option><option>Collaboration</option><option>Other</option></select></label>
+<label>Requirement<textarea name="message" required placeholder="Wavelength, power, device format, quantity, timeline…"></textarea></label>
+<button type="submit">Open email</button>
+</form>
+<p class="contact-fallback">If nothing happens, email me directly at <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
+  if(!btn||!modal||!form)return;
+  function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
+  function hide(){modal.hidden=true;document.body.style.overflow=''}
+  btn.addEventListener('click',show);
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var fd=new FormData(form),
+        name=(fd.get('name')||'').toString().trim(),
+        email=(fd.get('email')||'').toString().trim(),
+        topic=(fd.get('topic')||'').toString().trim(),
+        msg=(fd.get('message')||'').toString().trim(),
+        nl=String.fromCharCode(10),
+        body=['Name: '+name,'Reply-to: '+(email||'(not provided)'),'Topic: '+topic,'','Requirement:','',msg].join(nl),
+        subject='[PPLN Handbook] '+topic+' - '+name;
+    window.location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    hide();
+  });
+})();
+</script>
+</body>
+</html>

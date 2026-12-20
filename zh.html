@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPLN 技术与器件选型手册</title>
+<link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="目录">
+<div class="lang-switch" role="group" aria-label="语言 / Language"><a href="index.html" lang="en">EN</a><a class="active" href="zh.html" lang="zh-CN" aria-current="page">中文</a></div><b>目录</b>
+<ol>
+<li><a href="#s1">PPLN 概述</a></li>
+<li><a href="#s2">准相位匹配原理</a></li>
+<li><a href="#s3">材料体系与损伤机制</a></li>
+<li><a href="#s4">器件形态</a>
+ <ol><li><a href="#s4a">体块晶体</a></li><li><a href="#s4b">扩散型波导 (APE/RPE)</a></li><li><a href="#s4c">脊波导</a></li><li><a href="#s4d">薄膜铌酸锂波导</a></li><li><a href="#s4e">光纤耦合模块</a></li></ol></li>
+<li><a href="#s5">非线性过程与波长覆盖</a></li>
+<li><a href="#s6">典型应用</a></li>
+<li><a href="#s7">选型指南</a></li>
+<li><a href="#s8">主要厂商与产品</a></li>
+<li><a href="#s9">使用与维护要点</a></li>
+<li><a href="#s10">参考资料</a></li>
+</ol>
+</nav>
+<main>
+<header class="hero">
+<div class="kicker">PERIODICALLY POLED LITHIUM NIOBATE</div>
+<h1>PPLN 技术、器件应用与选型手册</h1>
+<p class="lead">从准相位匹配原理到体块、RPE 波导、脊波导与薄膜铌酸锂器件，面向冷原子、囚禁离子、量子光源与中红外光谱等场景的工程选型参考。</p>
+</header>
+
+<section id="s1"><h2><span>01</span>PPLN 概述</h2>
+<p>周期性极化铌酸锂（PPLN）是在铌酸锂（LiNbO₃）晶体中按固定周期反转铁电畴方向而得到的非线性光学材料。制备时在晶体上施加约 20 kV/mm 的强电场，使锂、铌离子位置翻转，形成周期性交替的偶极取向（<a href="https://www.hcphotonics.com/ppln-chips">HC Photonics</a>）。</p>
+<p>畴反转周期决定了能高效转换的波长组合，因此 PPLN 的核心价值是“可设计的相位匹配”：同一种材料通过改变周期，覆盖倍频、和频、差频、光参量振荡与自发参量下转换等过程。商用 MgO:PPLN 的工作波段约 460–5100 nm，极化周期可做到 3.55 μm 至 33 μm 以上（<a href="http://www.skphotonics.com/catalog/O&C-COVESION-2025.pdf">Covesion 2025 产品目录</a>）。</p>
+<div class="grid">
+<div class="card"><h4>高非线性系数</h4><p>利用最大的 d₃₃ 分量（约 25–27 pm/V），有效系数 d_eff≈2d₃₃/π，远高于 BBO、LBO 的双折射相位匹配。</p></div>
+<div class="card"><h4>无走离</h4><p>三束光同为 e 偏振、沿同一方向传播，可用长晶体与紧聚焦，适合连续光和低功率单通转换。</p></div>
+<div class="card"><h4>可波导化</h4><p>可制成扩散波导、脊波导和薄膜纳米波导，将归一化效率提升 1–3 个数量级。</p></div>
+<div class="card"><h4>局限</h4><p>吸收边约 350 nm，紫外与深紫外不可用；可见光高功率下存在光折变与 GRIIRA 风险。</p></div>
+</div>
+</section>
+
+<section id="s2"><h2><span>02</span>准相位匹配原理</h2>
+<p>二阶非线性过程中，基频光与谐波光的折射率不同，相位差随传播距离累积，能量会在“相干长度” L_c 内增长、随后回流。准相位匹配（QPM）在每个相干长度处反转 χ⁽²⁾ 的符号，使能量持续单向流入谐波。</p>
+<figure>
+<svg viewBox="0 0 700 170" role="img" aria-label="周期极化畴结构示意">
+<g font-family="Noto Sans SC" font-size="13">
+<rect x="20" y="30" width="660" height="60" fill="#efeae0" stroke="#1d232b"/>
+</g>
+<g fill="#c2410c" opacity=".85">
+<rect x="20" y="30" width="55" height="60"/><rect x="130" y="30" width="55" height="60"/><rect x="240" y="30" width="55" height="60"/><rect x="350" y="30" width="55" height="60"/><rect x="460" y="30" width="55" height="60"/><rect x="570" y="30" width="55" height="60"/>
+</g>
+<g stroke="#fffdf8" stroke-width="2" marker-end="url(#a)">
+<line x1="47" y1="80" x2="47" y2="42"/><line x1="157" y1="80" x2="157" y2="42"/><line x1="267" y1="80" x2="267" y2="42"/><line x1="377" y1="80" x2="377" y2="42"/><line x1="487" y1="80" x2="487" y2="42"/><line x1="597" y1="80" x2="597" y2="42"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#fffdf8"/></marker></defs>
+<line x1="20" y1="110" x2="130" y2="110" stroke="#1d232b"/><line x1="20" y1="104" x2="20" y2="116" stroke="#1d232b"/><line x1="130" y1="104" x2="130" y2="116" stroke="#1d232b"/>
+<text x="60" y="132" font-family="JetBrains Mono" font-size="13" fill="#1d232b">Λ = 2Lc</text>
+<text x="20" y="20" font-size="13" fill="#5b6470">+z / −z 交替畴（沿光传播方向 x）</text>
+<text x="420" y="132" font-size="13" fill="#5b6470">ω → 2ω，三光同为 e 偏振（Type-0）</text>
+</svg>
+<figcaption>图 1　一阶 QPM：每个周期 Λ 含一对正反畴，长度各为一个相干长度。</figcaption>
+</figure>
+<h3>周期计算</h3>
+<div class="eq">SHG：Λ = λ_ω / [2 (n_2ω − n_ω)]<br>SFG/DFG：1/Λ = n₃/λ₃ − n₂/λ₂ − n₁/λ₁　（λ₃ 为最短波长）</div>
+<p>典型周期：976→488 nm 约 5.27 μm，1064→532 nm 约 6.92 μm（<a href="https://alquze.co.jp/hc-photonics-corp/pplnchips_bulkchips/">HCP 标准体块列表</a>）；1560→780 nm 约 19–20 μm；1064 nm 泵浦 OPO（输出 1.48–2.13 μm 信号光）约 29.5–31.7 μm（<a href="http://www.neotron.co.jp/covesion/1.2.html">Covesion MOPO 系列</a>）。周期越短，极化工艺越难，这也是蓝光、紫外附近器件更贵、规格更少的原因。</p>
+<h3>效率标度</h3>
+<div class="eq">体块（Boyd–Kleinman 最优聚焦）：P_2ω ≈ η_bulk · L · P_ω²<br>波导（未耗尽近似）：P_2ω ≈ η_norm · L² · P_ω²　　[η_norm 单位 %/W·cm²]</div>
+<p>体块效率随长度线性增长，波导效率随长度平方增长，这就是波导在毫瓦到百毫瓦级泵浦下的优势来源。代价是接受带宽与长度成反比：长度为 cm 量级的体块或常规波导在通信波段的波长和温度容差大约只有 1 nm 和 1 °C 量级（<a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Advances in Physics: X 综述</a>）。</p>
+<div class="note">温度调谐是 PPLN 的主要调谐手段：改变温度会改变折射率差，使相位匹配波长移动。HCP 标准波导的温度斜率约为 8–13 °C/nm（可见光输出）（<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP 波导规格</a>）。</div>
+</section>
+
+<section id="s3"><h2><span>03</span>材料体系与损伤机制</h2>
+<div class="tbl"><table>
+<tr><th>材料</th><th>特点</th><th>适用场景</th></tr>
+<tr><td>同成分 PPLN（CLN）</td><td>非线性最高、成本低；光折变阈值低，可见光下需高温（&gt;150 °C）运行</td><td>红外 OPO、低功率实验</td></tr>
+<tr><td>MgO:PPLN（5 mol%）</td><td>主流商用材料；MgO 掺杂使光折变损伤阈值提升至少三个数量级，并抑制 GRIIRA（<a href="https://arxiv.org/pdf/1403.6066">arXiv:1403.6066</a>）</td><td>可见光倍频、和频，中红外 DFG/OPO</td></tr>
+<tr><td>MgO:PPLT / PPSLT（8 mol%）</td><td>非线性略低，但吸收边更短、抗光折变与热透镜更好</td><td>高功率绿光、近紫外</td></tr>
+<tr><td>PPKTP</td><td>室温工作、温度带宽更宽；非线性低于 LN，价格较高</td><td>量子纠缠光源、压缩光、蓝紫光</td></tr>
+</table></div>
+<h3>需要关注的退化机制</h3>
+<ul>
+<li>光折变效应：可见光激发载流子迁移，改变局部折射率，造成光束畸变和相位匹配漂移。对策是 MgO 掺杂或提高工作温度；接近损伤阈值时建议在 150–200 °C 运行（<a href="https://www.sintec.sg/static/upload/file/CrystalPPLN.pdf">STFE 转换器手册</a>）。</li>
+<li>GRIIRA（绿光诱导红外吸收）：绿光存在时晶体对红外基频吸收增加，引起局部加热、偏移相位匹配温度，严重时导致损伤；MgO 让 Mg 离子替代 Nb 反位缺陷，从而减轻该效应（<a href="https://covesion.com/knowledge-hub/technical-guide-material-properties-of-lithium-niobate/">Covesion 材料技术指南</a>）。</li>
+<li>热透镜与热失配：瓦级以上输出时，吸收发热沿光路分布不均，会使最佳温度随功率漂移，需要功率相关的温度补偿。</li>
+<li>端面损伤：波导端面功率密度最高，污染或镀膜缺陷是高功率失效的常见起点。</li>
+</ul>
+</section>
+
+<section id="s4"><h2><span>04</span>器件形态</h2>
+<div class="tbl"><table>
+<tr><th>形态</th><th>光场限制</th><th>典型效率</th><th>功率能力</th><th>偏振</th><th>主要用途</th></tr>
+<tr><td>体块晶体</td><td>无，靠聚焦</td><td>约 %/W 量级（连续光）</td><td>最高（瓦级至数十瓦）</td><td>e 光（Type-0）</td><td>高功率倍频、OPO、腔内倍频</td></tr>
+<tr><td>APE/RPE 扩散波导</td><td>弱，Δn≈0.02</td><td>约 50–250 %/W·cm²</td><td>约 200 mW 输入级</td><td>仅 TM/e 光</td><td>量子频率转换、单光子上转换、SPDC</td></tr>
+<tr><td>键合/划片脊波导</td><td>中强，横向空气限制</td><td>约 100 %/W 量级（模块）</td><td>&gt;1 W，已报道约 8.5 W 780 nm</td><td>保留体材料特性</td><td>瓦级 780/589/532 nm 光源</td></tr>
+<tr><td>薄膜铌酸锂（TFLN）</td><td>极强，亚微米模场</td><td>2600–9600 %/W·cm²</td><td>百毫瓦级（片上）</td><td>TE/TM 可设计</td><td>集成光源、光频梳、片上量子光学</td></tr>
+</table></div>
+
+<h3 id="s4a">4.1 体块晶体</h3>
+<p>体块 PPLN 通常厚 0.5 mm 或 1 mm，长 1–40 mm 以上，畴贯穿整个厚度以获得最大通光孔径（<a href="http://www.neotron.co.jp/covesion/PPLN_Catal.v3.1.pdf">Covesion 目录</a>）。按光栅形式可分为：</p>
+<ul>
+<li>单周期：固定波长，结构最简单。</li>
+<li>多周期：一片晶体上并排多条周期，横向平移即可换波长，适合 OPO 宽调谐。</li>
+<li>扇形（fan-out）：周期沿横向连续变化，可连续调谐而不必大幅改变温度。</li>
+<li>啁啾：周期沿传播方向渐变，用于宽带或超短脉冲转换。</li>
+<li>级联：同一片晶体串联两段周期，例如先倍频再和频实现三倍频。</li>
+</ul>
+<p>长度选择取决于光源：短脉冲泵浦用约 1 mm，长脉冲用 10–20 mm，连续光用更长晶体（<a href="http://www.hanamuraoptics.com/lasercrystal/Covesion/covesion_ppln.htm">Covesion 产品说明</a>）。</p>
+
+<h3 id="s4b">4.2 扩散型波导（APE / RPE）</h3>
+<p>质子交换（PE）用 H⁺ 替代表层 Li⁺ 提高 e 光折射率；退火质子交换（APE）恢复部分非线性；逆质子交换（RPE）再把表层质子换回锂，使波导埋入表面下方，模场近似对称。</p>
+<ul>
+<li>优点：损耗低、模场大，与单模光纤匹配好，适合对插入损耗敏感的量子应用。</li>
+<li>缺点：只导 e 光；质子交换区光折变敏感，耐受光强较低。HCP 资料给出 PE 波导耐受约 200 mW，而脊波导大于 1000 mW（<a href="https://www.symphotony.com/manufacturers/hc-photonics/spectrum-chips-wg/">HCP 波导规格（光響）</a>）。</li>
+<li>HCP 标准 PE 波导：1400–1600 nm 泵浦时 η_norm 约 50 %/W·cm²，900–1000 nm 泵浦时约 160 %/W·cm²，损耗约 0.7–1.0 dB/cm（<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP 规格</a>）。</li>
+</ul>
+
+<h3 id="s4c">4.3 脊波导</h3>
+<p>常见做法是将 MgO:PPLN 键合到 LN 或 LT 衬底上，减薄至数微米，再用精密划片或刻蚀形成脊。波导芯保持体材料晶格，因此兼顾了强限制和 MgO 的抗损伤能力。</p>
+<ul>
+<li>Covesion 1560 nm 倍频脊波导孔径约 12 μm × 12 μm，泵浦模场 10.0 μm × 8.8 μm（<a href="https://covesion.com/faqs/">Covesion FAQ</a>）。</li>
+<li>HCP 脊波导已报道约 8.5 W 的 780 nm 输出（<a href="https://www.rp-photonics.com/bg/profiles/hc_photonics.html">RP Photonics 厂商页</a>）。</li>
+<li>NTT 的 PPLN-on-LT 脊波导可在同一芯片上做两段不同周期，实现级联转换（<a href="https://arxiv.org/html/2502.14557">arXiv:2502.14557</a>）。</li>
+</ul>
+
+<h3 id="s4d">4.4 薄膜铌酸锂（TFLN）纳米波导</h3>
+<p>在绝缘体上铌酸锂（LNOI）上刻蚀亚微米脊。2018 年 Wang 等用 4 mm 器件实现 2600 %/W·cm² 的 1.5 μm 倍频，在 220 mW 片上泵浦下总转换效率 53%，比扩散波导高 20 倍以上（<a href="https://arxiv.org/html/1810.09235">arXiv:1810.09235</a>）。后续报道包括 4600 %/W·cm²（主动监控极化）和双层极性反转结构 9600 %/W·cm²（<a href="https://lithium-niobate.com/light/second-order/">lithium-niobate.com 汇总</a>）。</p>
+<p>TFLN 的优势还在于色散工程：通过脊宽和刻蚀深度调整群速度失配，可获得宽带、超短脉冲转换。当前瓶颈是与光纤的模场失配、周期均匀性和长器件的良率。</p>
+
+<h3 id="s4e">4.5 光纤耦合模块</h3>
+<p>模块把波导芯片、TEC 和热敏电阻封装在一起，输入保偏光纤，输出光纤或自由空间。例如 NTT 的 WH-0780 模块：1560 nm 输入，自由空间输出效率 &gt;100 %/W、光纤输出 &gt;50 %/W（泵浦低于 100 mW 时），34 mm 波导的相位匹配带宽 0.36 nm，模块尺寸 54 × 30 × 11.2 mm（<a href="https://www.ntt-innovative-devices.com/en/sensing_application/ppln_wavelength_conversion.html">NTT Innovative Devices</a>）。HCP 的 PPLN Mixer 覆盖 SHG、SFG、DFG、SPDC 与量子频率转换（<a href="https://www.hcphotonics.com/ppln-mixers">HCP PPLN Mixers</a>）。</p>
+</section>
+
+<section id="s5"><h2><span>05</span>非线性过程与波长覆盖</h2>
+<div class="tbl"><table>
+<tr><th>过程</th><th>关系</th><th>代表实例</th></tr>
+<tr><td>倍频 SHG</td><td>ω + ω → 2ω</td><td>1560→780 nm（Rb），1064→532 nm，1112→556 nm（Yb）</td></tr>
+<tr><td>和频 SFG</td><td>ω₁ + ω₂ → ω₃</td><td>1030 + 1319 → 578 nm（NTT 模块）；1064 + 1560 → 633 nm（HCP）</td></tr>
+<tr><td>级联三倍频 THG</td><td>SHG 后再 SFG</td><td>1064→355 nm，3.5 W 泵浦得 ≥50 mW；1560→520 nm 约 300 mW（<a href="https://www.rp-photonics.com/bg/profiles/hc_photonics.html">HCP</a>）</td></tr>
+<tr><td>四倍频</td><td>两级 SHG</td><td>1952→488 nm（HCP）</td></tr>
+<tr><td>差频 DFG</td><td>ω₃ − ω₂ → ω₁</td><td>近红外两路光差频得 2–5 μm 中红外</td></tr>
+<tr><td>OPO / OPA / OPG</td><td>ω_p → ω_s + ω_i</td><td>1064 nm 泵浦，信号 1.4–2 μm，闲频 2.3–4.5 μm</td></tr>
+<tr><td>SPDC</td><td>单光子 ω_p → 光子对</td><td>775→1550 nm 纠缠光子对、压缩光</td></tr>
+<tr><td>量子频率转换 QFC</td><td>单光子 DFG/SFG</td><td>离子 854 nm 光子 → 1310 nm 通信波段</td></tr>
+</table></div>
+<p>PPLN 的短波极限由吸收边和光折变决定。对 266 nm、213 nm 等深紫外，需要改用 BBO、CLBO 等双折射晶体；对超过 5 μm 的中红外，LN 吸收显著，需要 OP-GaAs、ZGP 等材料。</p>
+</section>
+
+<section id="s6"><h2><span>06</span>典型应用</h2>
+<h3>6.1 冷原子与囚禁离子激光</h3>
+<div class="tbl"><table>
+<tr><th>目标</th><th>波长</th><th>PPLN 方案</th><th>常见形态</th></tr>
+<tr><td>Rb 冷却、探测</td><td>780 nm</td><td>1560 nm EDFA + SHG</td><td>瓦级用脊波导或长体块；毫瓦级用光纤模块</td></tr>
+<tr><td>Rb 里德堡、K</td><td>480 nm / 767 nm</td><td>960 nm SHG / 1534 nm SHG</td><td>体块或波导</td></tr>
+<tr><td>Na 冷却、导星</td><td>589 nm</td><td>1064 + 1319 SFG 或 1178 SHG</td><td>体块单通或腔增强</td></tr>
+<tr><td>Yb 光钟</td><td>578 nm</td><td>1030 + 1319 SFG</td><td>波导模块</td></tr>
+<tr><td>Yb 冷却</td><td>556 nm</td><td>1112 nm SHG</td><td>脊波导、体块</td></tr>
+<tr><td>Be⁺ 冷却</td><td>313 nm</td><td>1050 + 1550 SFG 得 626 nm，再用 BBO 倍频</td><td>PPLN 和频 + 腔倍频</td></tr>
+<tr><td>Sr / Ca⁺ 相关</td><td>461 nm、397 nm 等</td><td>922 nm SHG；近紫外更常用 PPKTP 或 LBO</td><td>需关注蓝光损伤</td></tr>
+</table></div>
+<p>光纤放大器加单通 PPLN 的优点是没有谐振腔锁定，免调节、抗振，适合可搬运原子重力仪和工程化量子计算机；功率需求上到数十瓦或进入紫外时，才转向外腔倍频与 LBO、BBO。</p>
+<h3>6.2 量子光源与量子网络</h3>
+<ul>
+<li>SPDC 纠缠光子对和压缩光：RPE、脊波导和 TFLN 都在使用。</li>
+<li>量子频率转换：囚禁离子发射的 854 nm 光子经 PPLN 脊波导差频转换到 1310 nm，并保持高保真纠缠（<a href="http://www.nature.com/articles/s41467-018-04341-2">Nature Communications 2018</a>）。</li>
+<li>单光子上转换探测：把通信波段光子转换到硅探测器高效率波段。</li>
+</ul>
+<h3>6.3 光频梳与精密计量</h3>
+<p>用于 f–2f 自参考探测载波包络偏移频率，以及把 1.5 μm 光梳倍频到 780 nm、与原子或光钟激光比对。啁啾或短 PPLN 能接受宽带脉冲。</p>
+<h3>6.4 中红外光谱与传感</h3>
+<p>DFG 和 OPO 能产生 2–5 μm 的可调谐光，覆盖 CH₄、CO、CO₂ 等分子的基频吸收带，用于痕量气体检测和分子光谱。</p>
+<h3>6.5 显示、生物成像与工业</h3>
+<p>RGB 激光光源、双光子与 CARS 显微成像所需的可调谐光源，以及 1064 nm 光纤激光的绿光与 UV 转换。</p>
+</section>
+
+<section id="s7"><h2><span>07</span>选型指南</h2>
+<h3>7.1 决策流程</h3>
+<ol class="steps">
+<li>确定过程与波长组合：SHG、SFG、DFG、OPO 还是 SPDC；目标波长是否落在 PPLN 透明窗口（约 0.4–5 μm）内。低于约 400 nm 时先考虑 PPKTP、PPLT 或 BBO/LBO。</li>
+<li>按泵浦功率选形态：
+ <ul><li>&lt;100 mW 连续光：波导是首选（RPE 或脊波导模块）。</li>
+ <li>0.1–3 W：脊波导或长体块单通。</li>
+ <li>&gt;3 W 或脉冲峰值功率高：体块，必要时腔增强。</li></ul></li>
+<li>按系统约束选波导类型：最看重插损和光纤匹配用 RPE；最看重功率和长期稳定用脊波导；需要芯片集成、宽带色散工程用 TFLN。</li>
+<li>核对带宽：激光线宽、扫频范围、脉冲带宽必须落在接受带宽内；长度越长效率越高，但带宽越窄、温控要求越严。</li>
+<li>选择封装：裸芯片（实验室自由空间）、带炉晶体（需自建温控）、光纤耦合模块（工程化部署）。</li>
+<li>确认材料与工作温度：可见光输出优先 MgO 掺杂；评估是否需要高温运行以避开光折变。</li>
+</ol>
+<h3>7.2 询价参数清单</h3>
+<div class="tbl"><table>
+<tr><th>参数</th><th>需要提供或确认的内容</th></tr>
+<tr><td>波长</td><td>各输入波长、目标输出、调谐范围</td></tr>
+<tr><td>泵浦</td><td>连续/脉冲、平均与峰值功率、线宽、偏振</td></tr>
+<tr><td>效率</td><td>归一化效率（%/W 或 %/W·cm²）及其测试功率条件</td></tr>
+<tr><td>相位匹配</td><td>极化周期、工作温度、温度与波长接受带宽</td></tr>
+<tr><td>波导参数</td><td>模场直径、NA、传输损耗、耦合效率</td></tr>
+<tr><td>结构</td><td>长度、孔径、通道数、端面角度与镀膜</td></tr>
+<tr><td>封装</td><td>光纤类型与接头（PM、FC/APC）、窗口滤光片、TEC 电流、热敏电阻 B 值</td></tr>
+<tr><td>可靠性</td><td>最大输入/输出功率、长期功率漂移、光折变测试数据</td></tr>
+</table></div>
+<h3>7.3 快速估算示例</h3>
+<div class="eq">HCP WG-E（1550 nm 倍频）：η_norm ≈ 50 %/W·cm²，L = 4 cm<br>η = 0.5 × 4² = 8 W⁻¹<br>耦合进 50 mW 泵浦：P_SH ≈ 8 × 0.05² = 20 mW（未耗尽近似，实际偏低）</div>
+<p>当估算转换效率超过约 20% 时，未耗尽近似明显偏高，应改用耗尽公式 P_2ω = P_ω·tanh²(√(η·P_ω))。厂商的 %/W 指标通常在低功率下测得，还要扣除光纤耦合损耗，例如 NTT 模块光纤输出效率约为自由空间输出的一半。</p>
+<div class="note">工程经验：瓦级可见光应优先看厂商给出的“最大输出功率与长期稳定性”数据，而不是低功率归一化效率；高效率但易光折变的器件在长期运行中往往不如效率较低的脊波导。</div>
+</section>
+
+<section id="s8"><h2><span>08</span>主要厂商与产品</h2>
+<div class="tbl"><table>
+<tr><th>厂商</th><th>地区</th><th>主要产品</th><th>特点</th></tr>
+<tr><td><a href="https://covesion.com/faqs/">Covesion</a></td><td>英国</td><td>MgO:PPLN 体块、脊波导、晶体炉、光纤模块</td><td>标准品目录完整，学术界使用广泛，周期 3.55–33 μm+</td></tr>
+<tr><td><a href="https://www.hcphotonics.com/">HC Photonics</a></td><td>中国台湾</td><td>PPLN/PPLT 体块、PE 与脊波导、PPLN Mixer、OPO</td><td>形态最全，含级联、扇形、二维等多种光栅；脊波导瓦级输出</td></tr>
+<tr><td><a href="https://www.ntt-innovative-devices.com/en/sensing_application/ppln_wavelength_conversion.html">NTT Innovative Devices</a></td><td>日本</td><td>直接键合脊波导模块（780、578 nm 等）</td><td>工程化封装，量子与精密计量常用</td></tr>
+<tr><td>AdvR</td><td>美国</td><td>PPKTP / PPLN 波导、光纤耦合器件</td><td>量子光源、单光子器件，常见 PPKTP 波导</td></tr>
+<tr><td>Raicol</td><td>以色列</td><td>PPKTP 晶体</td><td>压缩光与纠缠光源的主流选择</td></tr>
+<tr><td>HyperLight、Q.ANT 等 TFLN 平台</td><td>美国、欧洲</td><td>薄膜铌酸锂光子芯片与代工</td><td>面向集成非线性与电光器件</td></tr>
+<tr><td>国内晶体与器件厂商</td><td>中国大陆</td><td>MgO:PPLN 体块、波导，及集成到光纤激光器中的倍频模块</td><td>频准激光等整机厂商在光纤放大器后集成单通 PPLN 模块，覆盖 355–4000 nm 产品</td></tr>
+</table></div>
+<p>说明：表中 AdvR、Raicol、TFLN 平台和国内厂商的条目基于行业公开信息整理，具体型号和参数以厂商最新规格书为准。</p>
+</section>
+
+<section id="s9"><h2><span>09</span>使用与维护要点</h2>
+<ul>
+<li>温控精度：长器件建议 ±0.01–0.1 °C；先粗扫温度找到相位匹配峰，再按输出功率细调。</li>
+<li>升降温：避免快速升降温引起热释电电荷积累和端面放电，常用速率不超过数 °C/min。</li>
+<li>偏振：Type-0 过程要求输入为 e 偏振（沿 z 轴），用保偏光纤并对准慢轴。</li>
+<li>对准与聚焦：体块按 Boyd–Kleinman 条件选焦点（L/b≈2.84）；波导用透镜或光纤阵列做模场匹配。</li>
+<li>功率爬升：首次使用分步加功率，观察输出模式和最佳温度是否漂移，判断是否出现光折变或热效应。</li>
+<li>清洁：保持端面无尘，使用氮气吹扫；高功率时端面污染是最常见的失效原因。</li>
+<li>滤光：输出端滤除残余泵浦，SPDC 和 QFC 还需抑制拉曼与自发辐射噪声。</li>
+</ul>
+</section>
+
+<section id="s10"><h2><span>10</span>参考资料</h2>
+<ol>
+<li><a href="https://covesion.com/knowledge-hub/technical-guide-material-properties-of-lithium-niobate/">Covesion：Material properties of Lithium Niobate</a></li>
+<li><a href="https://covesion.com/faqs/">Covesion：FAQ（波导孔径与模场）</a></li>
+<li><a href="http://www.skphotonics.com/catalog/O&C-COVESION-2025.pdf">Covesion 2025 产品目录</a></li>
+<li><a href="https://www.hcphotonics.com/ppln-chips">HC Photonics：PPLN Chips</a></li>
+<li><a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP 标准波导规格（Optron Science）</a></li>
+<li><a href="https://www.rp-photonics.com/bg/profiles/hc_photonics.html">RP Photonics：HC Photonics 厂商资料</a></li>
+<li><a href="https://www.ntt-innovative-devices.com/en/sensing_application/ppln_wavelength_conversion.html">NTT Innovative Devices：PPLN Wavelength Conversion Module</a></li>
+<li><a href="https://arxiv.org/html/1810.09235">Wang et al., Ultrahigh-efficiency SHG in nanophotonic PPLN waveguides</a></li>
+<li><a href="https://lithium-niobate.com/light/second-order/">lithium-niobate.com：二阶非线性器件指标汇总</a></li>
+<li><a href="http://www.nature.com/articles/s41467-018-04341-2">Bock et al., Nature Communications 2018：离子—通信光子纠缠</a></li>
+<li><a href="https://arxiv.org/html/2502.14557">637 nm 至 C 波段级联转换（NTT PPLN-on-LT 脊波导）</a></li>
+<li><a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Nonlinear wave mixing in lithium niobate thin film</a></li>
+</ol>
+</section>
+<footer>本手册内容整理自厂商公开资料与同行评审文献，数值仅供选型参考，采购前请以最新规格书为准。</footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="联系我" title="联系我">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 6.2L20.5 6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="关闭">×</button>
+<h2 id="contact-title">联系我</h2>
+<p class="contact-intro">把你的需求告诉我。点击按钮后会在邮件客户端中生成一封已填好内容的邮件；本页面不会收集或发送任何数据。</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>你的称呼<input name="name" type="text" required autocomplete="name"></label>
+<label>回复邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>需求类型<select name="topic"><option>器件选型</option><option>定制 / 询价</option><option>合作洽谈</option><option>其他</option></select></label>
+<label>需求描述<textarea name="message" required placeholder="波长、功率、器件形态、数量、时间要求……"></textarea></label>
+<button type="submit">生成邮件</button>
+</form>
+<p class="contact-fallback">若点击后没有反应，请直接发邮件至 <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>。</p>
+</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
+  if(!btn||!modal||!form)return;
+  function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
+  function hide(){modal.hidden=true;document.body.style.overflow=''}
+  btn.addEventListener('click',show);
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var fd=new FormData(form),
+        name=(fd.get('name')||'').toString().trim(),
+        email=(fd.get('email')||'').toString().trim(),
+        topic=(fd.get('topic')||'').toString().trim(),
+        msg=(fd.get('message')||'').toString().trim(),
+        nl=String.fromCharCode(10),
+        body=['称呼：'+name,'回复邮箱：'+(email||'未提供'),'需求类型：'+topic,'','需求描述：','',msg].join(nl),
+        subject='[PPLN 手册] '+topic+' - '+name;
+    window.location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    hide();
+  });
+})();
+</script>
+</body>
+</html>
