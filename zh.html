@@ -24,7 +24,7 @@ a{color:var(--acc2)}
 .lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
 .lang-switch a:hover{background:var(--code);color:var(--acc)}
 .lang-switch a.active{background:var(--ink);color:#fffdf8}
-.site-logo{display:block;width:300px;max-width:60vw;height:auto;margin:0 0 18px}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
 h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
 .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
 nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
@@ -77,6 +77,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <body>
 <div class="wrap">
 <nav class="toc" aria-label="目录">
+<img class="site-logo" src="logo.png" alt="PPLN 技术标志：周期性极化铌酸锂波导" width="1519" height="1031">
 <div class="lang-switch" role="group" aria-label="语言 / Language"><a href="index.html" lang="en">EN</a><a class="active" href="zh.html" lang="zh-CN" aria-current="page">中文</a></div><b>目录</b>
 <ol>
 <li><a href="#s1">PPLN 概述</a></li>
@@ -95,7 +96,6 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </nav>
 <main>
 <header class="hero">
-<img class="site-logo" src="logo.png" alt="PPLN 技术标志：周期性极化铌酸锂波导" width="1519" height="1031">
 <div class="kicker">PERIODICALLY POLED LITHIUM NIOBATE</div>
 <h1>PPLN 技术、器件应用与选型手册</h1>
 <p class="lead">从准相位匹配原理到体块、RPE 波导、脊波导与薄膜铌酸锂器件，面向冷原子、囚禁离子、量子光源与中红外光谱等场景的工程选型参考。</p>

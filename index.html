@@ -24,7 +24,7 @@ a{color:var(--acc2)}
 .lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
 .lang-switch a:hover{background:var(--code);color:var(--acc)}
 .lang-switch a.active{background:var(--ink);color:#fffdf8}
-.site-logo{display:block;width:300px;max-width:60vw;height:auto;margin:0 0 18px}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
 h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
 .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
 nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
@@ -78,6 +78,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <body>
 <div class="wrap">
 <nav class="toc" aria-label="Contents">
+<img class="site-logo" src="logo.png" alt="PPLN — periodically poled lithium niobate waveguide logo" width="1519" height="1031">
 <div class="lang-switch" role="group" aria-label="Language"><a class="active" href="index.html" lang="en" aria-current="page">EN</a><a href="zh.html" lang="zh-CN">中文</a></div><b>Contents</b>
 <ol>
 <li><a href="#s1">What is PPLN</a></li>
@@ -96,7 +97,6 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </nav>
 <main>
 <header class="hero">
-<img class="site-logo" src="logo.png" alt="PPLN — periodically poled lithium niobate waveguide logo" width="1519" height="1031">
 <div class="kicker">PERIODICALLY POLED LITHIUM NIOBATE</div>
 <h1>PPLN Technology, Applications and Device Selection</h1>
 <p class="lead">From quasi-phase matching to bulk crystals, RPE waveguides, ridge waveguides and thin-film lithium niobate: an engineering selection reference for cold atoms, trapped ions, quantum light sources and mid-IR spectroscopy.</p>
