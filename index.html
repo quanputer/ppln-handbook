@@ -300,7 +300,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <tr><td>AdvR</td><td>USA</td><td>PPKTP / PPLN waveguides, fiber-coupled devices</td><td>Quantum sources, single-photon devices, mostly PPKTP waveguides</td></tr>
 <tr><td>Raicol</td><td>Israel</td><td>PPKTP crystals</td><td>A mainstream choice for squeezed and entangled light</td></tr>
 <tr><td>HyperLight, Q.ANT and other TFLN platforms</td><td>USA, Europe</td><td>Thin-film LN photonic chips and foundry</td><td>Integrated nonlinear and electro-optic devices</td></tr>
-<tr><td>Chinese crystal and device makers</td><td>Mainland China</td><td>MgO:PPLN bulk and waveguides, conversion modules integrated into fiber lasers</td><td>System makers such as Precilasers integrate single-pass PPLN after fiber amplifiers, covering 355–4000 nm products</td></tr>
+<tr><td><a href="mailto:quanpute@gmail.com" data-contact-open title="Contact about Chinese crystal and device makers">Chinese crystal and device makers</a></td><td>Mainland China</td><td>MgO:PPLN bulk and waveguides, conversion modules integrated into fiber lasers</td><td>System makers such as Precilasers integrate single-pass PPLN after fiber amplifiers, covering 355–4000 nm products</td></tr>
 </table></div>
 <p>Note: entries for AdvR, Raicol, TFLN platforms and Chinese makers are compiled from general industry information; check each vendor's latest datasheet for models and specifications.</p>
 </section>
@@ -362,6 +362,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
   function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
   function hide(){modal.hidden=true;document.body.style.overflow=''}
   btn.addEventListener('click',show);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
   Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
   form.addEventListener('submit',function(e){

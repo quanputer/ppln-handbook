@@ -298,7 +298,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <tr><td>AdvR</td><td>美国</td><td>PPKTP / PPLN 波导、光纤耦合器件</td><td>量子光源、单光子器件，常见 PPKTP 波导</td></tr>
 <tr><td>Raicol</td><td>以色列</td><td>PPKTP 晶体</td><td>压缩光与纠缠光源的主流选择</td></tr>
 <tr><td>HyperLight、Q.ANT 等 TFLN 平台</td><td>美国、欧洲</td><td>薄膜铌酸锂光子芯片与代工</td><td>面向集成非线性与电光器件</td></tr>
-<tr><td>国内晶体与器件厂商</td><td>中国大陆</td><td>MgO:PPLN 体块、波导，及集成到光纤激光器中的倍频模块</td><td>频准激光等整机厂商在光纤放大器后集成单通 PPLN 模块，覆盖 355–4000 nm 产品</td></tr>
+<tr><td><a href="mailto:quanpute@gmail.com" data-contact-open title="联系国内晶体与器件厂商">国内晶体与器件厂商</a></td><td>中国大陆</td><td>MgO:PPLN 体块、波导，及集成到光纤激光器中的倍频模块</td><td>频准激光等整机厂商在光纤放大器后集成单通 PPLN 模块，覆盖 355–4000 nm 产品</td></tr>
 </table></div>
 <p>说明：表中 AdvR、Raicol、TFLN 平台和国内厂商的条目基于行业公开信息整理，具体型号和参数以厂商最新规格书为准。</p>
 </section>
@@ -360,6 +360,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
   function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
   function hide(){modal.hidden=true;document.body.style.overflow=''}
   btn.addEventListener('click',show);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
   Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
   form.addEventListener('submit',function(e){
