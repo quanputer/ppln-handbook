@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://quanputer.github.io/ppln-handbook/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/zh.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/period-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/zh-period-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/zh-waveguide-vs-bulk.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/acceptance-bandwidth.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/zh</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/period-calculator</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/zh-period-calculator</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/waveguide-vs-bulk</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/zh-waveguide-vs-bulk</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/acceptance-bandwidth</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ppln.shop/zh-acceptance-bandwidth</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

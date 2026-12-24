@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PPLN Technology &amp; Device Selection Handbook | QPM Period, Waveguide vs Bulk</title>
 <meta name="description" content="Engineering reference for periodically poled lithium niobate: QPM period calculation, bulk vs waveguide selection, temperature acceptance, 26 research directions and an RFQ checklist.">
-<link rel="canonical" href="https://quanputer.github.io/ppln-handbook/">
-<link rel="alternate" hreflang="en" href="https://quanputer.github.io/ppln-handbook/">
-<link rel="alternate" hreflang="zh-CN" href="https://quanputer.github.io/ppln-handbook/zh.html">
-<link rel="alternate" hreflang="x-default" href="https://quanputer.github.io/ppln-handbook/">
+<link rel="canonical" href="https://ppln.shop/">
+<link rel="alternate" hreflang="en" href="https://ppln.shop/">
+<link rel="alternate" hreflang="zh-CN" href="https://ppln.shop/zh">
+<link rel="alternate" hreflang="x-default" href="https://ppln.shop/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="PPLN Technology &amp; Device Selection Handbook">
 <meta property="og:description" content="Engineering reference for periodically poled lithium niobate: QPM period calculation, bulk vs waveguide selection, temperature acceptance, 26 research directions and an RFQ checklist.">
-<meta property="og:url" content="https://quanputer.github.io/ppln-handbook/">
+<meta property="og:url" content="https://ppln.shop/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "WebSite", "@id": "https://quanputer.github.io/ppln-handbook/#website", "url": "https://quanputer.github.io/ppln-handbook/", "name": "PPLN Technology & Device Selection Handbook", "inLanguage": "en"},
-    {"@type": "WebPage", "@id": "https://quanputer.github.io/ppln-handbook/#webpage", "url": "https://quanputer.github.io/ppln-handbook/", "name": "PPLN Technology & Device Selection Handbook", "description": "Engineering reference for periodically poled lithium niobate: QPM period calculation, bulk vs waveguide selection, temperature acceptance, 26 research directions and an RFQ checklist.", "inLanguage": "en", "isPartOf": {"@id": "https://quanputer.github.io/ppln-handbook/#website"}}
+    {"@type": "WebSite", "@id": "https://ppln.shop/#website", "url": "https://ppln.shop/", "name": "PPLN Technology & Device Selection Handbook", "inLanguage": "en"},
+    {"@type": "WebPage", "@id": "https://ppln.shop/#webpage", "url": "https://ppln.shop/", "name": "PPLN Technology & Device Selection Handbook", "description": "Engineering reference for periodically poled lithium niobate: QPM period calculation, bulk vs waveguide selection, temperature acceptance, 26 research directions and an RFQ checklist.", "inLanguage": "en", "isPartOf": {"@id": "https://ppln.shop/#website"}}
   ]
 }
 </script>
@@ -96,7 +96,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <div class="wrap">
 <nav class="toc" aria-label="Contents">
 <img class="site-logo" src="logo.png" alt="PPLN — periodically poled lithium niobate waveguide logo" width="1519" height="1031">
-<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="index.html" lang="en" aria-current="page">EN</a><a href="zh.html" lang="zh-CN">中文</a></div><b>Contents</b>
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="/" lang="en" aria-current="page">EN</a><a href="/zh" lang="zh-CN">中文</a></div><b>Contents</b>
 <ol>
 <li><a href="#s1">What is PPLN</a></li>
 <li><a href="#s2">Quasi-phase matching</a></li>
@@ -113,9 +113,9 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </ol>
 <span class="side-label">Topic guides</span>
 <ol>
-<li><a href="period-calculator.html">Poling period calculator</a></li>
-<li><a href="waveguide-vs-bulk.html">Waveguide vs bulk crystal</a></li>
-<li><a href="acceptance-bandwidth.html">Temperature acceptance budget</a></li>
+<li><a href="/period-calculator">Poling period calculator</a></li>
+<li><a href="/waveguide-vs-bulk">Waveguide vs bulk crystal</a></li>
+<li><a href="/acceptance-bandwidth">Temperature acceptance budget</a></li>
 </ol>
 </nav>
 <main>
@@ -160,11 +160,11 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 
 <h3>Period calculation</h3>
 <div class="eq">SHG: Λ = λ_ω / [2 (n_2ω − n_ω)]<br>SFG/DFG: 1/Λ = n₃/λ₃ − n₂/λ₂ − n₁/λ₁   (λ₃ is the shortest wavelength)</div>
-<p>Typical periods: about 5.27 μm for 976→488 nm and 6.92 μm for 1064→532 nm (<a href="https://alquze.co.jp/hc-photonics-corp/pplnchips_bulkchips/">HCP standard bulk list</a>); about 19–20 μm for 1560→780 nm; about 29.5–31.7 μm for a 1064 nm-pumped OPO with 1.48–2.13 μm signal (<a href="http://www.neotron.co.jp/covesion/1.2.html">Covesion MOPO series</a>). Shorter periods are harder to pole, which is why blue and near-UV devices cost more and come in fewer standard options. For a worked calculation and an interactive odd-order period calculator, see <a href="period-calculator.html">PPLN Poling Period Calculator with Worked Example</a>.</p>
+<p>Typical periods: about 5.27 μm for 976→488 nm and 6.92 μm for 1064→532 nm (<a href="https://alquze.co.jp/hc-photonics-corp/pplnchips_bulkchips/">HCP standard bulk list</a>); about 19–20 μm for 1560→780 nm; about 29.5–31.7 μm for a 1064 nm-pumped OPO with 1.48–2.13 μm signal (<a href="http://www.neotron.co.jp/covesion/1.2.html">Covesion MOPO series</a>). Shorter periods are harder to pole, which is why blue and near-UV devices cost more and come in fewer standard options. For a worked calculation and an interactive odd-order period calculator, see <a href="/period-calculator">PPLN Poling Period Calculator with Worked Example</a>.</p>
 <h3>Efficiency scaling</h3>
 <div class="eq">Bulk (Boyd–Kleinman optimal focusing): P_2ω ≈ η_bulk · L · P_ω²<br>Waveguide (undepleted pump): P_2ω ≈ η_norm · L² · P_ω²   [η_norm in %/W·cm²]</div>
 <p>Bulk efficiency grows linearly with length and waveguide efficiency with length squared, which is why waveguides win at mW to 100 mW pump levels. The cost is acceptance bandwidth, which scales inversely with length: cm-long bulk or conventional waveguides at telecom wavelengths tolerate only about 1 nm and 1 °C (<a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Advances in Physics: X review</a>).</p>
-<div class="note">Temperature is the main tuning knob: changing it shifts the index difference and moves the phase-matched wavelength. HCP standard waveguides show slopes of about 8–13 °C/nm for visible output (<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP waveguide specs</a>). See <a href="acceptance-bandwidth.html">Acceptance Bandwidth and Temperature Budget</a> for turning these typical figures into a checkable temperature-control budget.</div>
+<div class="note">Temperature is the main tuning knob: changing it shifts the index difference and moves the phase-matched wavelength. HCP standard waveguides show slopes of about 8–13 °C/nm for visible output (<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP waveguide specs</a>). See <a href="/acceptance-bandwidth">Acceptance Bandwidth and Temperature Budget</a> for turning these typical figures into a checkable temperature-control budget.</div>
 </section>
 
 <section id="s3"><h2><span>03</span>Materials and damage mechanisms</h2>
@@ -285,7 +285,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 
 <section id="s7"><h2><span>07</span>Selection guide</h2>
 <h3>7.1 Decision flow</h3>
-<p>For the pump-power comparison behind steps 2–3, see <a href="waveguide-vs-bulk.html">PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power</a>.</p>
+<p>For the pump-power comparison behind steps 2–3, see <a href="/waveguide-vs-bulk">PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power</a>.</p>
 <ol class="steps">
 <li>Define the process and wavelengths: SHG, SFG, DFG, OPO or SPDC, and whether the target falls inside PPLN's transparency window (about 0.4–5 μm). Below about 400 nm, consider PPKTP, PPLT or BBO/LBO first.</li>
 <li>Choose the format by pump power:

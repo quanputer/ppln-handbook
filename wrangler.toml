@@ -1,0 +1,14 @@
+name = "ppln-handbook"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[build]
+command = "mkdir -p dist && cp index.html zh.html *-calculator.html *-bandwidth.html *-bulk.html *.png favicon.ico site.webmanifest robots.txt sitemap.xml dist/"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"

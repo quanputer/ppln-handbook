@@ -7,6 +7,6 @@
   ],
   "theme_color": "#1d232b",
   "background_color": "#f6f4ef",
-  "start_url": "index.html",
+  "start_url": "/",
   "display": "standalone"
 }
