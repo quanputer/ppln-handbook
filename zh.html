@@ -3,10 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PPLN 技术与器件选型手册</title>
-<link rel="alternate" hreflang="zh-CN" href="zh.html">
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="x-default" href="index.html">
+<title>PPLN 技术与器件选型手册｜准相位匹配、极化周期与波导选型</title>
+<meta name="description" content="周期性极化铌酸锂工程参考：准相位匹配与极化周期计算、体块与波导选型、温控接受带宽、26 个科研方向与询价参数清单。">
+<link rel="canonical" href="https://quanputer.github.io/ppln-handbook/zh.html">
+<link rel="alternate" hreflang="en" href="https://quanputer.github.io/ppln-handbook/">
+<link rel="alternate" hreflang="zh-CN" href="https://quanputer.github.io/ppln-handbook/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://quanputer.github.io/ppln-handbook/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="PPLN 技术与器件选型手册">
+<meta property="og:description" content="周期性极化铌酸锂工程参考：准相位匹配与极化周期计算、体块与波导选型、温控接受带宽、26 个科研方向与询价参数清单。">
+<meta property="og:url" content="https://quanputer.github.io/ppln-handbook/zh.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebSite", "@id": "https://quanputer.github.io/ppln-handbook/#website-zh", "url": "https://quanputer.github.io/ppln-handbook/zh.html", "name": "PPLN 技术与器件选型手册", "inLanguage": "zh-CN"},
+    {"@type": "WebPage", "@id": "https://quanputer.github.io/ppln-handbook/zh.html#webpage", "url": "https://quanputer.github.io/ppln-handbook/zh.html", "name": "PPLN 技术与器件选型手册", "description": "周期性极化铌酸锂工程参考：准相位匹配与极化周期计算、体块与波导选型、温控接受带宽、26 个科研方向与询价参数清单。", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://quanputer.github.io/ppln-handbook/#website-zh"}}
+  ]
+}
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -31,6 +47,7 @@ nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;borde
 nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
 nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
 nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+.side-label{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.06em;margin:18px 0 6px}
 main{padding:40px 48px 80px;min-width:0}
 header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
 .kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
@@ -93,6 +110,12 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <li><a href="#s9">使用与维护要点</a></li>
 <li><a href="#s10">参考资料</a></li>
 </ol>
+<span class="side-label">选型专题</span>
+<ol>
+<li><a href="zh-period-calculator.html">极化周期计算器</a></li>
+<li><a href="zh-waveguide-vs-bulk.html">波导与体块选型</a></li>
+<li><a href="zh-acceptance-bandwidth.html">接受带宽与温控预算</a></li>
+</ol>
 </nav>
 <main>
 <header class="hero">
@@ -135,11 +158,11 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </figure>
 <h3>周期计算</h3>
 <div class="eq">SHG：Λ = λ_ω / [2 (n_2ω − n_ω)]<br>SFG/DFG：1/Λ = n₃/λ₃ − n₂/λ₂ − n₁/λ₁　（λ₃ 为最短波长）</div>
-<p>典型周期：976→488 nm 约 5.27 μm，1064→532 nm 约 6.92 μm（<a href="https://alquze.co.jp/hc-photonics-corp/pplnchips_bulkchips/">HCP 标准体块列表</a>）；1560→780 nm 约 19–20 μm；1064 nm 泵浦 OPO（输出 1.48–2.13 μm 信号光）约 29.5–31.7 μm（<a href="http://www.neotron.co.jp/covesion/1.2.html">Covesion MOPO 系列</a>）。周期越短，极化工艺越难，这也是蓝光、紫外附近器件更贵、规格更少的原因。</p>
+<p>典型周期：976→488 nm 约 5.27 μm，1064→532 nm 约 6.92 μm（<a href="https://alquze.co.jp/hc-photonics-corp/pplnchips_bulkchips/">HCP 标准体块列表</a>）；1560→780 nm 约 19–20 μm；1064 nm 泵浦 OPO（输出 1.48–2.13 μm 信号光）约 29.5–31.7 μm（<a href="http://www.neotron.co.jp/covesion/1.2.html">Covesion MOPO 系列</a>）。周期越短，极化工艺越难，这也是蓝光、紫外附近器件更贵、规格更少的原因。完整算例与交互式奇数阶周期计算见<a href="zh-period-calculator.html">PPLN 极化周期计算器与算例</a>。</p>
 <h3>效率标度</h3>
 <div class="eq">体块（Boyd–Kleinman 最优聚焦）：P_2ω ≈ η_bulk · L · P_ω²<br>波导（未耗尽近似）：P_2ω ≈ η_norm · L² · P_ω²　　[η_norm 单位 %/W·cm²]</div>
 <p>体块效率随长度线性增长，波导效率随长度平方增长，这就是波导在毫瓦到百毫瓦级泵浦下的优势来源。代价是接受带宽与长度成反比：长度为 cm 量级的体块或常规波导在通信波段的波长和温度容差大约只有 1 nm 和 1 °C 量级（<a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Advances in Physics: X 综述</a>）。</p>
-<div class="note">温度调谐是 PPLN 的主要调谐手段：改变温度会改变折射率差，使相位匹配波长移动。HCP 标准波导的温度斜率约为 8–13 °C/nm（可见光输出）（<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP 波导规格</a>）。</div>
+<div class="note">温度调谐是 PPLN 的主要调谐手段：改变温度会改变折射率差，使相位匹配波长移动。HCP 标准波导的温度斜率约为 8–13 °C/nm（可见光输出）（<a href="https://www.opt-ron.com/product/hcp_ppln-chips">HCP 波导规格</a>）。如何把这些典型值换算成温控预算，见<a href="zh-acceptance-bandwidth.html">PPLN 接受带宽与温控预算</a>。</div>
 </section>
 
 <section id="s3"><h2><span>03</span>材料体系与损伤机制</h2>
@@ -260,6 +283,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 
 <section id="s7"><h2><span>07</span>选型指南</h2>
 <h3>7.1 决策流程</h3>
+<p>第 2–3 步背后的泵浦功率权衡，见<a href="zh-waveguide-vs-bulk.html">PPLN 波导与体块晶体如何按泵浦功率选型</a>。</p>
 <ol class="steps">
 <li>确定过程与波长组合：SHG、SFG、DFG、OPO 还是 SPDC；目标波长是否落在 PPLN 透明窗口（约 0.4–5 μm）内。低于约 400 nm 时先考虑 PPKTP、PPLT 或 BBO/LBO。</li>
 <li>按泵浦功率选形态：

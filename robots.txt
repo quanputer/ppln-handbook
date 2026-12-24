@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quanputer.github.io/ppln-handbook/sitemap.xml

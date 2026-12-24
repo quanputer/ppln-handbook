@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power</title>
+<meta name="description" content="Does a PPLN waveguide always beat a bulk crystal? Compare L² versus L efficiency scaling, pump-power tiers, acceptance bandwidth and power handling with an engineering decision flow.">
+<link rel="canonical" href="https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html">
+<link rel="alternate" hreflang="en" href="https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html">
+<link rel="alternate" hreflang="zh-CN" href="https://quanputer.github.io/ppln-handbook/zh-waveguide-vs-bulk.html">
+<link rel="alternate" hreflang="x-default" href="https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power">
+<meta property="og:description" content="Does a PPLN waveguide always beat a bulk crystal? Compare L² versus L efficiency scaling, pump-power tiers, acceptance bandwidth and power handling with an engineering decision flow.">
+<meta property="og:url" content="https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+.side-label{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.06em;margin:18px 0 6px}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+
+.breadcrumb{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 18px}
+.breadcrumb a{color:var(--acc2);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+h2 .anchor,h3 .anchor{font:500 12px "JetBrains Mono",monospace;color:var(--mute);text-decoration:none;margin-left:8px;opacity:.6}
+h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.calc label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.calc input{width:100%;font:14px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.calc button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 15px;font:700 13px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.calc button.secondary{background:var(--code);color:var(--ink)}
+.calc button:hover{background:var(--ink);color:#fff}
+.calc-out{margin-top:14px;padding:12px 14px;background:var(--code);border-radius:8px;font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre-line}
+.calc-err{color:#b91c1c;font-weight:700}
+.topic-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.topic-links a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);text-decoration:none;font-size:13px}
+.topic-links a:hover{border-color:var(--acc)}
+.side-label{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.06em;margin:18px 0 6px}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html#webpage",
+    "url": "https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html",
+    "name": "PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power",
+    "description": "Does a PPLN waveguide always beat a bulk crystal? Compare L² versus L efficiency scaling, pump-power tiers, acceptance bandwidth and power handling with an engineering decision flow.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-24",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PPLN Technology & Device Selection Handbook",
+      "url": "https://quanputer.github.io/ppln-handbook/"
+    },
+    "breadcrumb": {
+      "@id": "https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html#breadcrumb"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quanputer.github.io/ppln-handbook/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power",
+        "item": "https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power",
+    "description": "Comparison of PPLN waveguide and bulk crystal selection by pump power and acceptance bandwidth.",
+    "url": "https://quanputer.github.io/ppln-handbook/waveguide-vs-bulk.html",
+    "inLanguage": "en",
+    "dateModified": "2026-12-24"
+  }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+<img class="site-logo" src="logo.png" alt="PPLN — periodically poled lithium niobate waveguide logo">
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="waveguide-vs-bulk.html" lang="en" aria-current="page">EN</a><a href="zh-waveguide-vs-bulk.html" lang="zh-CN">中文</a></div><b>Contents</b>
+<span class="side-label">Topic guides</span>
+<ol>
+<li><a href="index.html">Full handbook</a></li>
+<li><a href="period-calculator.html">PPLN period calculator</a></li>
+<li><a href="waveguide-vs-bulk.html">PPLN waveguide vs bulk</a></li>
+<li><a href="acceptance-bandwidth.html">PPLN acceptance bandwidth</a></li>
+</ol>
+<span class="side-label">Handbook chapters</span>
+<ol>
+<li><a href="index.html#s1">Overview</a></li>
+<li><a href="index.html#s2">Quasi-phase matching</a></li>
+<li><a href="index.html#s3">Materials and damage</a></li>
+<li><a href="index.html#s4">Device formats</a></li>
+<li><a href="index.html#s5">Processes and wavelengths</a></li>
+<li><a href="index.html#s6">Applications</a></li>
+<li><a href="index.html#s7">Selection guide</a></li>
+<li><a href="index.html#s8">Vendors and products</a></li>
+<li><a href="index.html#s9">Operation and care</a></li>
+<li><a href="index.html#s10">References</a></li>
+</ol>
+</nav>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span>PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power</span></nav>
+<h1>PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power</h1>
+<p class="lead">A direct answer to the architecture question, followed by a comparison table tied to the handbook's scaling laws and RFQ criteria.</p>
+<p><b>Short answer: no, a PPLN waveguide does not always beat a bulk crystal.</b> In the undepleted-pump regime, waveguide SHG power scales as L² (η_norm · L² · P_ω²) while bulk Boyd–Kleinman SHG scales as L (η_bulk · L · P_ω²), so waveguides win at milliwatt to ~100 mW CW pump. Above a few watts or at high peak power, bulk — with cavity enhancement if needed — is usually the safer path, and it offers broader acceptance bandwidth. These are scaling trends, not guaranteed performance of any specific part.</p>
+
+<h2 id="t2-table">Comparison by engineering constraint<a class="anchor" href="#t2-table" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table>
+<tr><th>Constraint</th><th>Waveguide (RPE / ridge / TFLN)</th><th>Bulk crystal (MgO:PPLN)</th></tr>
+<tr><td>Efficiency scaling</td><td>∝ L²; strongest at mW–100 mW CW</td><td>∝ L (Boyd–Kleinman focusing); better at W-class pump</td></tr>
+<tr><td>Typical power tier (<a href="index.html#s7">§7.1</a>)</td><td>&lt;100 mW CW first; ridge up to 0.1–3 W</td><td>0.1–3 W long single-pass; &gt;3 W or high peak power, optional cavity</td></tr>
+<tr><td>Acceptance bandwidth</td><td>Narrower for cm-long devices; tighter temperature control</td><td>Broader than comparable waveguide; still ~1 nm / 1 °C at cm scale in telecom</td></tr>
+<tr><td>Coupling</td><td>Fiber-coupled modules minimize alignment; bare chips need butt or lens coupling</td><td>Free-space optics; no waveguide coupling loss but more alignment</td></tr>
+<tr><td>Damage / degradation</td><td>Watch photorefraction and GRIIRA at high visible/infrared power; MgO doping preferred</td><td>Same material risks; larger mode area lowers intensity, cavity raises circulating power</td></tr>
+<tr><td>Integration</td><td>TFLN for chip-scale and dispersion engineering; RPE for low loss; ridge for stability</td><td>Oven-mounted bulk for high power and tunable OPO/DFG</td></tr>
+</table></div>
+
+<h2 id="t2-paths">Two decision paths<a class="anchor" href="#t2-paths" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+<li><b>Quantum / atomic source below 100 mW CW:</b> start with an RPE or ridge waveguide module. Verify fiber-to-fiber efficiency, pump-on noise and spectral purity, not only normalized conversion efficiency. See <a href="index.html#s6-7">§6.7 selection criteria</a>.</li>
+<li><b>High-power or pulsed laser frequency conversion:</b> start with MgO:PPLN bulk, check the full-temperature frequency/power curve and damage threshold, and consider cavity enhancement only if single-pass output is insufficient. See <a href="index.html#s3">§3 materials and damage</a> and <a href="index.html#s9">§9 operation and care</a>.</li>
+</ol>
+<p class="note">Do not compare η_norm (%/W·cm²) of a waveguide directly with bulk η_bulk. The comparable quantities are delivered output power at the required wavelength, acceptance bandwidth, stability and total cost of ownership. Values quoted here are typical from the handbook, not supplier guarantees.</p>
+
+<h2 id="t2-sources">Sources and RFQ<a class="anchor" href="#t2-sources" aria-label="Link to this section">#</a></h2>
+<p>Scaling formulas and the ~1 nm / 1 °C bandwidth note come from <a href="https://www.tandfonline.com/doi/full/10.1080/23746149.2021.1889402">Advances in Physics: X review (2021)</a> as cited in <a href="index.html#s2">handbook §2</a>; the power-tier decision flow is from <a href="index.html#s7">§7.1</a>. Before ordering, request the measured power curve, temperature tuning curve, damage-test conditions and whether specifications are typical or guaranteed. Use the <a href="mailto:quanpute@gmail.com" data-contact-open>contact form</a> with the <a href="index.html#s7">§7.2 RFQ checklist</a>.</p>
+<div class="topic-links"><a href="index.html">Full handbook</a>
+<a href="period-calculator.html">PPLN Poling Period Calculator with Worked Example</a>
+<a href="acceptance-bandwidth.html">PPLN Acceptance Bandwidth and Temperature Budget</a>
+<a href="index.html#s7">RFQ checklist</a>
+<a href="mailto:quanpute@gmail.com" data-contact-open>Contact / RFQ</a></div>
+<footer>PPLN Technology &amp; Device Selection Handbook · 2026-12-24</footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="Contact me" title="Contact me">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="Close">×</button>
+<h2 id="contact-title">Contact me</h2>
+<p class="contact-intro">Tell me what you need. Submitting opens your email app with the details filled in — nothing is sent from this page.</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>Your name<input name="name" type="text" required autocomplete="name"></label>
+<label>Reply-to email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Topic<select name="topic"><option>Device selection</option><option>Custom device / quotation</option><option>Collaboration</option><option>Other</option></select></label>
+<label>Requirement<textarea name="message" required placeholder="Wavelengths, power, device format, quantity, timeline…"></textarea></label>
+<button type="submit">Open email</button>
+</form>
+<p class="contact-fallback">If nothing happens, email me directly at <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script>
+
+(function(){
+  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
+  if(!btn||!modal||!form)return;
+  function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
+  function hide(){modal.hidden=true;document.body.style.overflow=''}
+  btn.addEventListener('click',show);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var fd=new FormData(form),
+        name=(fd.get('name')||'').toString().trim(),
+        email=(fd.get('email')||'').toString().trim(),
+        topic=(fd.get('topic')||'').toString().trim(),
+        msg=(fd.get('message')||'').toString().trim(),
+        nl=String.fromCharCode(10),
+        body=['Name: '+name,'Reply-to: '+(email||'(not provided)'),'Topic: '+topic,'','Requirement:','',msg].join(nl),
+        subject='[PPLN Handbook] '+topic+' - '+name;
+    window.location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    hide();
+  });
+})();
+
+</script>
+<script>
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-link]'),function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-copy-link'),u=location.origin+location.pathname+'#'+id;
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){b.textContent='copied'});}
+    });
+  });
+})();
+</script>
+</body>
+</html>

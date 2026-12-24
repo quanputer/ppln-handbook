@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPLN 接受带宽与温控预算</title>
+<meta name="description" content="把 PPLN 典型的 1 nm / 1 °C 接受带宽换算为温控误差预算，说明假设、单位换算、带宽占用项与供应商询价核对清单。">
+<link rel="canonical" href="https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html">
+<link rel="alternate" hreflang="en" href="https://quanputer.github.io/ppln-handbook/acceptance-bandwidth.html">
+<link rel="alternate" hreflang="zh-CN" href="https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html">
+<link rel="alternate" hreflang="x-default" href="https://quanputer.github.io/ppln-handbook/acceptance-bandwidth.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="PPLN 接受带宽与温控预算">
+<meta property="og:description" content="把 PPLN 典型的 1 nm / 1 °C 接受带宽换算为温控误差预算，说明假设、单位换算、带宽占用项与供应商询价核对清单。">
+<meta property="og:url" content="https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+.side-label{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.06em;margin:18px 0 6px}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+
+.breadcrumb{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 18px}
+.breadcrumb a{color:var(--acc2);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+h2 .anchor,h3 .anchor{font:500 12px "JetBrains Mono",monospace;color:var(--mute);text-decoration:none;margin-left:8px;opacity:.6}
+h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.calc label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.calc input{width:100%;font:14px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.calc button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 15px;font:700 13px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.calc button.secondary{background:var(--code);color:var(--ink)}
+.calc button:hover{background:var(--ink);color:#fff}
+.calc-out{margin-top:14px;padding:12px 14px;background:var(--code);border-radius:8px;font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre-line}
+.calc-err{color:#b91c1c;font-weight:700}
+.topic-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.topic-links a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);text-decoration:none;font-size:13px}
+.topic-links a:hover{border-color:var(--acc)}
+.side-label{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.06em;margin:18px 0 6px}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html#webpage",
+    "url": "https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html",
+    "name": "PPLN 接受带宽与温控预算",
+    "description": "把 PPLN 典型的 1 nm / 1 °C 接受带宽换算为温控误差预算，说明假设、单位换算、带宽占用项与供应商询价核对清单。",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-24",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PPLN 技术与器件选型手册",
+      "url": "https://quanputer.github.io/ppln-handbook/zh.html"
+    },
+    "breadcrumb": {
+      "@id": "https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html#breadcrumb"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://quanputer.github.io/ppln-handbook/zh.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "PPLN 接受带宽与温控预算",
+        "item": "https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PPLN 接受带宽与温控预算",
+    "description": "厘米级 PPLN 器件的假设温控预算与询价核对清单。",
+    "url": "https://quanputer.github.io/ppln-handbook/zh-acceptance-bandwidth.html",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-24"
+  }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="目录">
+<img class="site-logo" src="logo.png" alt="PPLN 技术标志：周期性极化铌酸锂波导">
+<div class="lang-switch" role="group" aria-label="Language"><a href="acceptance-bandwidth.html" lang="en">EN</a><a class="active" href="zh-acceptance-bandwidth.html" lang="zh-CN" aria-current="page">中文</a></div><b>目录</b>
+<span class="side-label">选型专题</span>
+<ol>
+<li><a href="zh.html">完整手册</a></li>
+<li><a href="zh-period-calculator.html">PPLN 极化周期计算器与算例</a></li>
+<li><a href="zh-waveguide-vs-bulk.html">PPLN 波导与体块晶体如何按泵浦功率选型</a></li>
+<li><a href="zh-acceptance-bandwidth.html">PPLN 接受带宽与温控预算</a></li>
+</ol>
+<span class="side-label">手册章节</span>
+<ol>
+<li><a href="zh.html#s1">PPLN 概述</a></li>
+<li><a href="zh.html#s2">准相位匹配原理</a></li>
+<li><a href="zh.html#s3">材料体系与损伤机制</a></li>
+<li><a href="zh.html#s4">器件形态</a></li>
+<li><a href="zh.html#s5">非线性过程与波长覆盖</a></li>
+<li><a href="zh.html#s6">典型应用</a></li>
+<li><a href="zh.html#s7">选型指南</a></li>
+<li><a href="zh.html#s8">主要厂商与产品</a></li>
+<li><a href="zh.html#s9">使用与维护要点</a></li>
+<li><a href="zh.html#s10">参考资料</a></li>
+</ol>
+</nav>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="zh.html">首页</a> › <span>PPLN 接受带宽与温控预算</span></nav>
+<h1>PPLN 接受带宽与温控预算</h1>
+<p class="lead">把手册中约 1 nm / 1 °C 的典型接受带宽，转化为可逐项核查的温控预算。</p>
+<p><b>直接回答：</b>通信波段厘米级体块或常规波导通常只容忍约 1 nm 和 1 °C（<a href="zh.html#s2">手册 §2</a>，引自 2021 年 Advances in Physics: X 综述）；HCP 可见光输出标准波导给出的温度调谐斜率约 8–13 °C/nm。这些是<b>典型值而非保证值</b>：下面的预算是明确标注的示例假设，选型时必须换成供应商在目标波长与工作温度下实测的调谐曲线。</p>
+
+<h2 id="t3-budget">假设的温控预算（示例，非产品参数）<a class="anchor" href="#t3-budget" aria-label="链接到本节">#</a></h2>
+<p>假设：相位匹配温度接受带宽（FWHM）= 1.0 °C，并要求最坏情况总偏移不超过半高宽的一半（≤ 0.5 °C），以保持在转换峰附近。FWHM 并非硬边界，实际功率下降取决于器件的 sinc² 调谐形状。</p>
+<div class="tbl"><table>
+<tr><th>预算项（假设）</th><th>分配</th><th>需要核实的内容</th></tr>
+<tr><td>温控炉设定误差</td><td>0.15 °C</td><td>校准精度与温度传感器位置</td></tr>
+<tr><td>短期稳定度</td><td>0.15 °C</td><td>控制器噪声与环境扰动</td></tr>
+<tr><td>长期漂移</td><td>0.20 °C</td><td>所需运行时长内的漂移</td></tr>
+<tr><td><b>最坏情况合计</b></td><td><b>0.50 °C</b></td><td>须 ≤ 实测 FWHM 的一半</td></tr>
+</table></div>
+
+<h2 id="t3-convert">单位换算与带宽占用项<a class="anchor" href="#t3-convert" aria-label="链接到本节">#</a></h2>
+<div class="eq">波长偏移 ≈ 温度偏移 / 调谐斜率<br>可见光 HCP 波导（8–13 °C/nm）：0.5 °C ≈ 0.038–0.063 nm<br>通信波段厘米级器件（按 ~1 nm / 1 °C 假设约 1 °C/nm）：0.5 °C ≈ 0.5 nm</div>
+<p>还有三项会占用余量：(1) 泵浦激光线宽与扫频范围；(2) 超快源的脉冲光谱宽度；(3) 晶体沿长度方向的温度不均匀性。为抑制光折变而提高晶体温度时，相位匹配点和局部斜率都会变化，因此调谐曲线须在预定工作温度下测量。参见 <a href="zh.html#s3">§3 材料体系与损伤机制</a>与<a href="zh.html#s9">§9 使用与维护要点</a>。</p>
+
+<h2 id="t3-rfq">需要向供应商索取的数据<a class="anchor" href="#t3-rfq" aria-label="链接到本节">#</a></h2>
+<div class="tbl"><table>
+<tr><th>索取项</th><th>用途</th></tr>
+<tr><td>目标波长下的实测温度调谐曲线</td><td>确定 °C/nm 与准确相位匹配温度</td></tr>
+<tr><td>温度 FWHM 与波长接受带宽</td><td>确定总误差预算，而非单点峰值效率</td></tr>
+<tr><td>温控炉设定精度、稳定度与长期漂移</td><td>判断上述预算能否满足</td></tr>
+<tr><td>典型值还是保证值，以及测试条件</td><td>避免把典型值当成合同保证</td></tr>
+</table></div>
+<p class="note">不要用单点峰值效率评价成像或宽带实验：宽视场或宽带工作常需啁啾极化或不同的相位匹配设计，见 <a href="zh.html#s6-7">§6.7 选型依据</a>。</p>
+<p>把上述条目带入<a href="mailto:quanpute@gmail.com" data-contact-open>联系表单</a>与 <a href="zh.html#s7">§7.2 询价参数清单</a>。器件形态权衡见 <a href="zh-waveguide-vs-bulk.html">波导与体块选型</a>，极化周期计算见 <a href="zh-period-calculator.html">极化周期计算器</a>。</p>
+<div class="topic-links"><a href="zh.html">完整手册</a>
+<a href="zh-period-calculator.html">PPLN 极化周期计算器与算例</a>
+<a href="zh-waveguide-vs-bulk.html">PPLN 波导与体块晶体如何按泵浦功率选型</a>
+<a href="zh.html#s7">询价参数清单</a>
+<a href="mailto:quanpute@gmail.com" data-contact-open>联系 / 询价</a></div>
+<footer>PPLN Technology &amp; Device Selection Handbook · 2026-12-24</footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="联系我" title="联系我">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="关闭">×</button>
+<h2 id="contact-title">联系我</h2>
+<p class="contact-intro">把你的需求告诉我。点击按钮后会在邮件客户端中生成一封已填好内容的邮件；本页面不会收集或发送任何数据。</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>你的称呼<input name="name" type="text" required autocomplete="name"></label>
+<label>回复邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>需求类型<select name="topic"><option>器件选型</option><option>定制 / 询价</option><option>合作洽谈</option><option>其他</option></select></label>
+<label>需求描述<textarea name="message" required placeholder="波长、功率、器件形态、数量、时间要求……"></textarea></label>
+<button type="submit">生成邮件</button>
+</form>
+<p class="contact-fallback">若点击后没有反应，请直接发邮件至 <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>。</p>
+</div>
+</div>
+<script>
+
+(function(){
+  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
+  if(!btn||!modal||!form)return;
+  function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
+  function hide(){modal.hidden=true;document.body.style.overflow=''}
+  btn.addEventListener('click',show);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var fd=new FormData(form),
+        name=(fd.get('name')||'').toString().trim(),
+        email=(fd.get('email')||'').toString().trim(),
+        topic=(fd.get('topic')||'').toString().trim(),
+        msg=(fd.get('message')||'').toString().trim(),
+        nl=String.fromCharCode(10),
+        body=['Name: '+name,'Reply-to: '+(email||'(not provided)'),'Topic: '+topic,'','Requirement:','',msg].join(nl),
+        subject='[PPLN Handbook] '+topic+' - '+name;
+    window.location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    hide();
+  });
+})();
+
+</script>
+<script>
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-link]'),function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-copy-link'),u=location.origin+location.pathname+'#'+id;
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){b.textContent='copied'});}
+    });
+  });
+})();
+</script>
+</body>
+</html>
