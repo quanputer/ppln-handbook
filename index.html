@@ -91,6 +91,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
 </style>
 
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -124,6 +125,16 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <h1>PPLN Technology, Applications and Device Selection</h1>
 <p class="lead">From quasi-phase matching to bulk crystals, RPE waveguides, ridge waveguides and thin-film lithium niobate: an engineering selection reference for cold atoms, trapped ions, quantum light sources and mid-IR spectroscopy.</p>
 </header>
+<div class="lab stage" id="principle">
+<div class="eyebrow">SHG · QPM / PRINCIPLE</div>
+<h2>Why reverse the domains?</h2>
+<p>Each cell spans one coherence length. Vertical arrows show domain orientation. Horizontal arrows show contributions to the harmonic field. Reversing alternate domains makes the fields add.</p>
+<div id="uniform" class="domains">Uniform crystal<strong>0 / 10</strong><div aria-hidden="true"><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b></div><i></i></div>
+<div id="poled" class="domains">Periodic poling<strong>10 / 10</strong><div aria-hidden="true"><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b></div><i></i></div>
+<p>Position <span id="distance">10 / 10</span> · Bars show net field amplitude under ideal conditions.</p>
+<div class="actions"><label for="laser">SHG input</label><select id="laser"><option value="1560">1560 nm</option><option value="1064">1064 nm</option><option value="1178">1178 nm</option><option value="976">976 nm</option><option value="1550">1550 nm</option></select> → <strong id="harmonic">780 nm</strong></div>
+<div class="actions"><button id="play">Pause</button><button id="step">Step</button><a href="/acceptance-bandwidth#lab">Check temperature tolerance →</a></div>
+</div>
 
 <section id="s1"><h2><span>01</span>What is PPLN</h2>
 <p>Periodically poled lithium niobate (PPLN) is a nonlinear optical material made by reversing the ferroelectric domains of a LiNbO₃ crystal with a fixed period. A strong field of about 20 kV/mm is applied to flip the positions of the lithium and niobium ions, producing periodically alternating dipole orientations (<a href="https://www.hcphotonics.com/ppln-chips">HC Photonics</a>).</p>
@@ -137,6 +148,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </section>
 
 <section id="s2"><h2><span>02</span>Quasi-phase matching</h2>
+<p><a href="/acceptance-bandwidth#lab">Check temperature tolerance →</a></p>
 <p>In second-order processes the fundamental and harmonic see different refractive indices, so their phase difference accumulates. Energy grows within one coherence length L_c and then flows back. Quasi-phase matching (QPM) flips the sign of χ⁽²⁾ every coherence length so energy keeps flowing into the harmonic.</p>
 <figure>
 <svg viewBox="0 0 700 170" role="img" aria-label="Periodically poled domain structure">
@@ -284,6 +296,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </section>
 
 <section id="s7"><h2><span>07</span>Selection guide</h2>
+<p><a href="/acceptance-bandwidth#lab">Check temperature tolerance →</a></p>
 <h3>7.1 Decision flow</h3>
 <p>For the pump-power comparison behind steps 2–3, see <a href="/waveguide-vs-bulk">PPLN Waveguide vs Bulk Crystal: How to Choose by Pump Power</a>.</p>
 <ol class="steps">
@@ -404,5 +417,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
   });
 })();
 </script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/domains.js" defer></script>
 </body>
 </html>

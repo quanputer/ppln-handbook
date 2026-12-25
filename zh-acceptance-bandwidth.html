@@ -150,6 +150,7 @@ h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
   }
 ]
 </script>
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -183,6 +184,59 @@ h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
 <p class="lead">把手册中约 1 nm / 1 °C 的典型接受带宽，转化为可逐项核查的温控预算。</p>
 <p><b>直接回答：</b>通信波段厘米级体块或常规波导通常只容忍约 1 nm 和 1 °C（<a href="/zh#s2">手册 §2</a>，引自 2021 年 Advances in Physics: X 综述）；HCP 可见光输出标准波导给出的温度调谐斜率约 8–13 °C/nm。这些是<b>典型值而非保证值</b>：下面的预算是明确标注的示例假设，选型时必须换成供应商在目标波长与工作温度下实测的调谐曲线。</p>
 
+<section id="lab" class="lab">
+<div class="eyebrow">SHG / 教学模型</div>
+<h2>晶体加长后，温控要准多少？</h2>
+<p>假设 20 mm 晶体温度半高全宽为 1 °C。偏离匹配点 0.25 °C 时，20 mm 与 40 mm 晶体分别保留自身峰值的 84.9% 和 50.0%。</p>
+<div id="selection"><div class="controls">
+<label>晶体长度<output id="length-value" for="length"></output><input type="range" id="length" min="5" max="40" step="1" value="20" data-unit=" mm"></label>
+<label>20 mm 基准半高全宽<output id="base-value" for="base"></output><input type="range" id="base" min="0.2" max="3" step="0.05" value="1" data-unit=" °C"></label>
+<label>偏离匹配温度<output id="delta-value" for="delta"></output><input type="range" id="delta" min="-2" max="2" step="0.01" value="0.25" data-unit=" °C"></label>
+<label>最低保留比例<output id="goal-value" for="goal"></output><input type="range" id="goal" min="50" max="99" step="1" value="80" data-unit="%"></label>
+</div>
+<details id="optics-settings"><summary>选择入射条件</summary>
+<div class="controls">
+<label>波长算例<select id="preset"><option value="1560,0.04">1560 → 780 nm</option><option value="1064,0.07688">1064 → 532 nm</option><option value="">自定义</option></select></label>
+<label>基频 / nm<input type="number" id="pump" value="1560" min="0.01" max="100000" step="any" required></label>
+<label>折射率差 Δn<input type="number" id="dn" value="0.04" min="1e-07" max="0.999999" step="any" ></label>
+<label>工作模式<select id="mode"><option>CW</option><option value="pulse">脉冲</option></select></label>
+<label>入射接口<select id="port"><option value="fiber">光纤</option><option>自由空间</option></select></label>
+</div>
+<div id="requirements"><div class="controls">
+<label>平均功率 / mW<input type="number" id="power" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>目标输出 / mW<input type="number" id="target" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>线宽 / MHz<input type="number" id="linewidth" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>偏振<input id="polarization" maxlength="60"></label>
+<label>温控范围 / °C<input id="oven" maxlength="60"></label>
+</div><div class="controls" id="pulse-inputs" hidden>
+<label>脉宽 / ps<input type="number" id="duration" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>重复频率 / MHz<input type="number" id="rate" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>束腰半径 / μm<input type="number" id="waist" value="" min="1e-06" max="1000000000.0" step="any" ></label></div></div></details></div>
+<div id="selection-error" role="alert"></div>
+<div id="result">
+<div class="stats" aria-live="polite"><div>温度半高全宽<b id="width"></b></div><div>保留峰值比例<b id="relative"></b></div></div>
+<strong id="limit" role="status"></strong>
+<canvas class="chart" role="img" id="curve"></canvas>
+<div class="legend"><span id="selected"></span><span id="baseline"></span></div>
+<div class="actions"><button type="button" class="secondary" id="pin">固定当前曲线</button></div>
+<p class="small">阴影为目标范围，曲线按各自峰值归一化。相同宽度时两线重合。</p>
+<strong id="outputs"></strong> · <strong id="period"></strong><p id="route"></p></div>
+<p class="small">一阶 Type-0 倍频采用 Λ = λ/(2Δn)。示例 Δn 需替换为工作温度下的折射率差，波导使用有效折射率。波长只影响周期和倍频波长计算。</p>
+<p class="small">温控模型独立计算，假设小信号、均匀晶体及局部线性失配。 W = W₂₀ × 20 / L(mm), R = (sin u / u)², u = 2.7831 ΔT / W. 不预测绝对效率或材料适用性。</p>
+<details id="scan-box"><summary>导入波长与温度扫描，查看热力图</summary>
+<p class="small">请使用同一器件、相同泵浦功率的扫描数据。CSV 表头为 <code>pump_nm,temperature_C,output_mW</code> · 1 MB · 最多 200 个波长、1000 个温度、2 万个采样点。热力图按采样顺序等宽排列，空白表示缺测。选择波长查看温扫曲线。</p>
+<label>CSV<input type="file" id="scan-file" accept=".csv,text/csv"></label><div id="scan-error" role="alert"></div>
+<div id="scan-view" hidden><p class="small" id="scale"></p>
+<canvas class="chart" id="heatmap" role="img" aria-label="输出功率矩阵"></canvas>
+<p id="sample" role="status"></p><label>泵浦波长<select id="slice"></select></label>
+<p id="scan-result" role="status"></p><canvas class="chart" id="scan-curve" role="img"></canvas>
+<details><summary>采样数据</summary><p id="samples"></p></details></div></details>
+<details open><summary>工程询价摘要</summary>
+<textarea id="request-text" aria-label="需求摘要" readonly rows="6"></textarea>
+<div class="actions"><button type="button" id="draft">带入询价</button>
+<button type="button" class="secondary" id="copy-request">复制摘要</button><span role="status" id="copy-state"></span></div>
+<p class="small">摘要将追加至可编辑的询价草稿。数据在本机处理，邮件由你自行发送。</p></details>
+<a href="/zh-period-calculator">极化周期计算器</a> · <a href="/zh-waveguide-vs-bulk">波导与体材料</a></section>
 <h2 id="t3-budget">假设的温控预算（示例，非产品参数）<a class="anchor" href="#t3-budget" aria-label="链接到本节">#</a></h2>
 <p>假设：相位匹配温度接受带宽（FWHM）= 1.0 °C，并要求最坏情况总偏移不超过半高宽的一半（≤ 0.5 °C），以保持在转换峰附近。FWHM 并非硬边界，实际功率下降取决于器件的 sinc² 调谐形状。</p>
 <div class="tbl"><table>
@@ -271,5 +325,9 @@ h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
   });
 })();
 </script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/thermal.js" defer></script>
+<script src="/assets/selector.js" defer></script>
+<script src="/assets/scan.js" defer></script>
 </body>
 </html>

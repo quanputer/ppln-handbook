@@ -90,6 +90,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .contact-form button:hover{background:var(--ink)}
 .contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
 </style>
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -123,6 +124,16 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <h1>PPLN 技术、器件应用与选型手册</h1>
 <p class="lead">从准相位匹配原理到体块、RPE 波导、脊波导与薄膜铌酸锂器件，面向冷原子、囚禁离子、量子光源与中红外光谱等场景的工程选型参考。</p>
 </header>
+<div class="lab stage" id="principle">
+<div class="eyebrow">SHG · QPM / 原理演示</div>
+<h2>为什么要周期性翻转晶畴？</h2>
+<p>每格代表一个相干长度。竖箭头表示晶畴方向，横箭头表示倍频场贡献。交替翻转晶畴使各段贡献同向叠加。</p>
+<div id="uniform" class="domains">均匀晶体<strong>0 / 10</strong><div aria-hidden="true"><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b><b>↑<br>→</b><b>↑<br>←</b></div><i></i></div>
+<div id="poled" class="domains">周期极化<strong>10 / 10</strong><div aria-hidden="true"><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b><b>↑<br>→</b><b>↓<br>→</b></div><i></i></div>
+<p>位置 <span id="distance">10 / 10</span> · 横条显示理想条件下的净场幅度。</p>
+<div class="actions"><label for="laser">倍频输入</label><select id="laser"><option value="1560">1560 nm</option><option value="1064">1064 nm</option><option value="1178">1178 nm</option><option value="976">976 nm</option><option value="1550">1550 nm</option></select> → <strong id="harmonic">780 nm</strong></div>
+<div class="actions"><button id="play">暂停</button><button id="step">单步</button><a href="/zh-acceptance-bandwidth#lab">试算温度容差 →</a></div>
+</div>
 
 <section id="s1"><h2><span>01</span>PPLN 概述</h2>
 <p>周期性极化铌酸锂（PPLN）是在铌酸锂（LiNbO₃）晶体中按固定周期反转铁电畴方向而得到的非线性光学材料。制备时在晶体上施加约 20 kV/mm 的强电场，使锂、铌离子位置翻转，形成周期性交替的偶极取向（<a href="https://www.hcphotonics.com/ppln-chips">HC Photonics</a>）。</p>
@@ -136,6 +147,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </section>
 
 <section id="s2"><h2><span>02</span>准相位匹配原理</h2>
+<p><a href="/zh-acceptance-bandwidth#lab">试算温度容差 →</a></p>
 <p>二阶非线性过程中，基频光与谐波光的折射率不同，相位差随传播距离累积，能量会在“相干长度” L_c 内增长、随后回流。准相位匹配（QPM）在每个相干长度处反转 χ⁽²⁾ 的符号，使能量持续单向流入谐波。</p>
 <figure>
 <svg viewBox="0 0 700 170" role="img" aria-label="周期极化畴结构示意">
@@ -282,6 +294,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 </section>
 
 <section id="s7"><h2><span>07</span>选型指南</h2>
+<p><a href="/zh-acceptance-bandwidth#lab">试算温度容差 →</a></p>
 <h3>7.1 决策流程</h3>
 <p>第 2–3 步背后的泵浦功率权衡，见<a href="/zh-waveguide-vs-bulk">PPLN 波导与体块晶体如何按泵浦功率选型</a>。</p>
 <ol class="steps">
@@ -402,5 +415,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
   });
 })();
 </script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/domains.js" defer></script>
 </body>
 </html>

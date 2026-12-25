@@ -229,6 +229,7 @@ Formula: 1*1560 / (2*0.04) / 1000 um</div>
 <a href="/acceptance-bandwidth">PPLN Acceptance Bandwidth and Temperature Budget</a>
 <a href="/#s7">RFQ checklist</a>
 <a href="mailto:quanpute@gmail.com" data-contact-open>Contact / RFQ</a></div>
+<p><a href="/acceptance-bandwidth#lab">Try the temperature and SHG selector →</a></p>
 <footer>PPLN Technology &amp; Device Selection Handbook · 2026-12-24</footer>
 </main>
 </div>
@@ -284,10 +285,10 @@ Formula: 1*1560 / (2*0.04) / 1000 um</div>
   if(!f||!out)return;
   function fmt(x){return (Math.round(x*1000)/1000).toString()}
   function calc(){
-    var wl=parseFloat(f.elements.lambda.value),dn=parseFloat(f.elements.dn.value),m=parseInt(f.elements.order.value,10);
+    var wl=parseFloat(f.elements.lambda.value),dn=parseFloat(f.elements.dn.value),m=Number(f.elements.order.value);
     if(!isFinite(wl)||wl<=0)return 'ERROR: fundamental wavelength must be a positive number in nm.';
     if(!isFinite(dn)||dn<=0||dn>=1)return 'ERROR: refractive-index difference must be between 0 and 1.';
-    if(!isFinite(m)||m<=0||m%2===0)return 'ERROR: QPM order must be a positive odd integer (1, 3, 5...).';
+    if(!Number.isSafeInteger(m)||m<=0||m%2===0)return 'ERROR: QPM order must be a positive odd integer (1, 3, 5...).';
     var lamUm=m*wl/(2*dn*1000);
     return 'SHG wavelength: '+fmt(wl/2)+' nm\nQPM order: m = '+m+'\nLambda = m*lambda/(2*dn) = '+fmt(lamUm)+' um\nFormula: '+m+'*'+fmt(wl)+' / (2*'+dn+') / 1000 um';
   }

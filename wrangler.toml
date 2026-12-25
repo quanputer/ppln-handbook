@@ -4,7 +4,7 @@ compatibility_date = "2026-01-01"
 workers_dev = true
 
 [build]
-command = "mkdir -p dist && cp index.html zh.html *-calculator.html *-bandwidth.html *-bulk.html *.png favicon.ico site.webmanifest robots.txt sitemap.xml dist/"
+command = "node tests/thermal.cjs && mkdir -p dist/assets && cp assets/lab.css assets/lab.js assets/domains.js assets/thermal.js assets/selector.js assets/scan.js dist/assets/ && cp index.html zh.html *-calculator.html *-bandwidth.html *-bulk.html *.png favicon.ico site.webmanifest robots.txt sitemap.xml dist/"
 
 [assets]
 directory = "./dist"

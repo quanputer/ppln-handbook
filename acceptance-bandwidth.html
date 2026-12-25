@@ -150,6 +150,7 @@ h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
   }
 ]
 </script>
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -183,6 +184,59 @@ h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
 <p class="lead">Turning the handbook's typical 1 nm / 1 °C acceptance figures into an explicit, checkable temperature-control budget.</p>
 <p><b>Short answer:</b> a cm-long bulk crystal or conventional waveguide at telecom wavelengths typically tolerates only about 1 nm and 1 °C (<a href="/#s2">handbook §2</a>, citing the 2021 Advances in Physics: X review), while HCP standard visible-output waveguides quote temperature tuning slopes of about 8–13 °C/nm. These are <b>typical values, not guarantees</b>: the budget below is an illustrative assumption and must be replaced by the supplier's measured tuning curve at your wavelength and operating temperature.</p>
 
+<section id="lab" class="lab">
+<div class="eyebrow">SHG / TEACHING MODEL</div>
+<h2>How much temperature drift can you tolerate?</h2>
+<p>Assume a 20 mm crystal has a 1 °C temperature FWHM. At +0.25 °C, a 20 mm crystal retains 84.9% of its peak and a 40 mm crystal retains 50.0% of its own peak.</p>
+<div id="selection"><div class="controls">
+<label>Length<output id="length-value" for="length"></output><input type="range" id="length" min="5" max="40" step="1" value="20" data-unit=" mm"></label>
+<label>FWHM at 20 mm<output id="base-value" for="base"></output><input type="range" id="base" min="0.2" max="3" step="0.05" value="1" data-unit=" °C"></label>
+<label>Temperature offset<output id="delta-value" for="delta"></output><input type="range" id="delta" min="-2" max="2" step="0.01" value="0.25" data-unit=" °C"></label>
+<label>Minimum retention<output id="goal-value" for="goal"></output><input type="range" id="goal" min="50" max="99" step="1" value="80" data-unit="%"></label>
+</div>
+<details id="optics-settings"><summary>Select a configuration</summary>
+<div class="controls">
+<label>Wavelength examples<select id="preset"><option value="1560,0.04">1560 → 780 nm</option><option value="1064,0.07688">1064 → 532 nm</option><option value="">Custom</option></select></label>
+<label>Pump / nm<input type="number" id="pump" value="1560" min="0.01" max="100000" step="any" required></label>
+<label>Index difference Δn<input type="number" id="dn" value="0.04" min="1e-07" max="0.999999" step="any" ></label>
+<label>Mode<select id="mode"><option>CW</option><option value="pulse">Pulsed</option></select></label>
+<label>Input<select id="port"><option value="fiber">Fiber</option><option>Free space</option></select></label>
+</div>
+<div id="requirements"><div class="controls">
+<label>Mean power / mW<input type="number" id="power" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>Target output / mW<input type="number" id="target" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>Linewidth / MHz<input type="number" id="linewidth" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>Polarization<input id="polarization" maxlength="60"></label>
+<label>Oven range / °C<input id="oven" maxlength="60"></label>
+</div><div class="controls" id="pulse-inputs" hidden>
+<label>Pulse width / ps<input type="number" id="duration" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>Repetition rate / MHz<input type="number" id="rate" value="" min="1e-06" max="1000000000.0" step="any" ></label>
+<label>Beam radius / μm<input type="number" id="waist" value="" min="1e-06" max="1000000000.0" step="any" ></label></div></div></details></div>
+<div id="selection-error" role="alert"></div>
+<div id="result">
+<div class="stats" aria-live="polite"><div>Temperature FWHM<b id="width"></b></div><div>Peak retained<b id="relative"></b></div></div>
+<strong id="limit" role="status"></strong>
+<canvas class="chart" role="img" id="curve"></canvas>
+<div class="legend"><span id="selected"></span><span id="baseline"></span></div>
+<div class="actions"><button type="button" class="secondary" id="pin">Pin this curve</button></div>
+<p class="small">Shading marks the target range. Each curve is normalized to its own peak. Equal widths overlap.</p>
+<strong id="outputs"></strong> · <strong id="period"></strong><p id="route"></p></div>
+<p class="small">First-order Type-0 SHG uses Λ = λ/(2Δn). Replace the example Δn with a value at your operating temperature. Waveguides need effective indices. Wavelength changes only affect the period and harmonic calculations.</p>
+<p class="small">Independent thermal model for uniform, small-signal conversion with locally linear mismatch. W = W₂₀ × 20 / L(mm), R = (sin u / u)², u = 2.7831 ΔT / W. No absolute efficiency or material compatibility prediction.</p>
+<details id="scan-box"><summary>Explore a wavelength and temperature scan</summary>
+<p class="small">Use one device at constant pump power. Required CSV header <code>pump_nm,temperature_C,output_mW</code> · 1 MB · 200 wavelengths, 1000 temperatures, 20,000 samples maximum. Each measured wavelength and temperature has one equally spaced slot. Blank cells are missing. Select a row for its temperature curve.</p>
+<label>CSV<input type="file" id="scan-file" accept=".csv,text/csv"></label><div id="scan-error" role="alert"></div>
+<div id="scan-view" hidden><p class="small" id="scale"></p>
+<canvas class="chart" id="heatmap" role="img" aria-label="Output power matrix"></canvas>
+<p id="sample" role="status"></p><label>Pump wavelength<select id="slice"></select></label>
+<p id="scan-result" role="status"></p><canvas class="chart" id="scan-curve" role="img"></canvas>
+<details><summary>Measured samples</summary><p id="samples"></p></details></div></details>
+<details open><summary>Engineering request</summary>
+<textarea id="request-text" aria-label="Request summary" readonly rows="6"></textarea>
+<div class="actions"><button type="button" id="draft">Add to inquiry</button>
+<button type="button" class="secondary" id="copy-request">Copy summary</button><span role="status" id="copy-state"></span></div>
+<p class="small">Add the summary to your editable draft. Data stays in this browser until you choose to send an email.</p></details>
+<a href="/period-calculator">Period calculator</a> · <a href="/waveguide-vs-bulk">Waveguide vs bulk</a></section>
 <h2 id="t3-budget">Assumed temperature budget (example, not a product spec)<a class="anchor" href="#t3-budget" aria-label="Link to this section">#</a></h2>
 <p>Assumption: phase-matching temperature acceptance (FWHM) = 1.0 °C, and we keep the worst-case total excursion within half the FWHM (≤ 0.5 °C) to stay near the conversion peak. FWHM is not a hard cliff; the exact penalty depends on the sinc² tuning shape of your device.</p>
 <div class="tbl"><table>
@@ -271,5 +325,9 @@ h2 .anchor:hover,h3 .anchor:hover{opacity:1;color:var(--acc)}
   });
 })();
 </script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/thermal.js" defer></script>
+<script src="/assets/selector.js" defer></script>
+<script src="/assets/scan.js" defer></script>
 </body>
 </html>
